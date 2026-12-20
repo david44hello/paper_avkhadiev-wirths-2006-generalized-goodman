@@ -1,10 +1,36 @@
-# The generalized Goodman conjecture
+# The Avkhadiev-Wirths (2006) generalized Goodman conjecture is true
 
-The paper: https://doi.org/10.5281/zenodo.24570830
+**Author:** Dave Goel (ORCID: [0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
+**Current Version (Focused Preprint):** v2.81 (December 20, 2026; Lean wording standardized, mathematics and cited `v2.71` proof unchanged; `lean/` and `comparator/` unchanged from `v2.71`)  
+**First Version:** November 26, 2026 (v2.70, November 26, 2026, 21:48 UTC; v2.80, November 27, 2026, 00:58 UTC)  
+**Preprint (Zenodo, latest version):** [https://doi.org/10.5281/zenodo.24570830](https://doi.org/10.5281/zenodo.24570830)  
+**Preprint (Zenodo, v2.81):** [https://doi.org/10.5281/zenodo.25463005](https://doi.org/10.5281/zenodo.25463005)  
+**Preprint (Zenodo, v2.80):** [https://doi.org/10.5281/zenodo.24574005](https://doi.org/10.5281/zenodo.24574005) · **v2.70:** [https://doi.org/10.5281/zenodo.24570831](https://doi.org/10.5281/zenodo.24570831)  
+**Expanded Version (with further results):** [https://doi.org/10.5281/zenodo.24570827](https://doi.org/10.5281/zenodo.24570827)  
+**Lean 4 Formalization (tag `v2.71`):** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean)  
+**Palomar Registration (8 selected statements on tag `v2.71`):** [https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1)  
+**Cryptographic Timestamps:** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps)
 
-## What is in this repository?
+## Summary
 
-- The [Lean directory](lean/) contains the statements, proofs and verification instructions for the generalized Goodman coefficient bound and its geometric consequences.
-- The [comparator directory](comparator/) contains the independent statements and the configuration for comparing them against the proof library.
+Let f be meromorphic and one-to-one in the unit disk, with a simple pole at a point p in (0, 1), f(0) = 0, and f'(0) = 1. Its Taylor coefficients a_n at the origin satisfy the sharp bound |a_n| <= A_n(p) = (1 - p^(2n)) / ((1 - p^2) p^(n-1)). Let h be a holomorphic self-map of the disk with h(0) = 0. In 2006 Avkhadiev and Wirths conjectured that the Taylor coefficients of f o h satisfy the same bound for every n and every p (the generalized Goodman conjecture). We prove this bound for every n and every p, with equality for n >= 2 only when f(z) = z / ((1 - p z)(1 - z / p)) and h is a rotation. As a consequence, we prove two conjectures of Avkhadiev and Wirths (2008) giving sharp bounds for the derivatives of a meromorphic map from the disk, or from a convex domain, into a simply connected domain of the sphere.
 
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+## Lean 4 Formalization
+
+These results are verified in Lean 4 given the stated hypotheses described next, checked with `lake comparator` using `nanoda 0.4.32`, and registered on Palomar at [PALOMAR-2026-11-29-000143 (v1)](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1) for eight selected statements.
+
+- **Lean source (tag `v2.71`):** [tree/v2.71/lean](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean)
+- **Scope details:** All eight numbered results of Sections 1–5 (Theorems 1, 2, 3, sharpness, equality characterization, and lemmas) are proved in Lean 4 using only Lean's three standard axioms (zero custom axioms) from four cited classical theorems as explicit hypotheses: Robertson's inequality (de Branges 1985), the second-coefficient equality case of Bieberbach's theorem (Bieberbach 1916; Beliaev 2019, Thm. 3.3), the Marx-Strohhaecker theorem (Marx 1933; Strohhaecker 1933), and the planar Riemann mapping theorem (Rudin 1987, Thm. 14.8). On tag `v2.71`, the Palomar registration covers eight selected statements for Theorems 1 and 3 including sharpness, while the standalone `lake comparator` check using `nanoda 0.4.32` covers all 214 selected statements in the comparator roster, including Theorem 2's bound and equality.
+
+## Contents
+
+- `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v2.81.pdf` — Focused preprint (v2.81, 11 pages; mathematics unchanged from v2.80).
+- `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v2.81.tex` and `paper/fig/` — Complete LaTeX source and figures.
+- `lean/` — Lean 4 formalization (unchanged from tag `v2.71`). See `lean/README.md` for details and verification instructions.
+- `comparator/` — Independent Lean challenge statements and comparator configuration checking `lean/` (unchanged from tag `v2.71`).
+- `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
+
+## Rights
+
+- **Manuscript (`paper/`):** Copyright (C) Dave Goel 2026. All rights reserved.
+- **Lean 4 formalization and comparator code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026. Licensed under the Apache License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
