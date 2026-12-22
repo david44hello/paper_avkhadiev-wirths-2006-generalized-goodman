@@ -1,0 +1,636 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,graphicx,microtype,xcolor}
+\usepackage{enumitem}
+\usepackage{xurl}
+\urlstyle{same}
+\usepackage[colorlinks=true,linkcolor=black,citecolor=black,urlcolor=blue]{hyperref}
+\newtheorem{theorem}{Theorem}
+\newtheorem{conjecture}{Conjecture}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\D}{\mathbb D}
+\newcommand{\C}{\mathbb C}
+\newcommand{\Ch}{\widehat{\mathbb C}}
+\newcommand{\M}{\mathcal M}
+\newcommand{\Sc}{\mathcal S}
+\newcommand{\T}{\mathbb T}
+\newcommand{\coef}[1]{[z^{#1}]}
+\newcommand{\CHECK}[1]{\textcolor{red}{[CHECK: #1]}}
+\DeclareMathOperator{\Real}{Re}
+\DeclareMathOperator{\artanh}{artanh}
+
+\newcommand{\PaperTitle}{The Avkhadiev--Wirths (2006)\\ generalized Goodman conjecture is true}
+\newcommand{\Further}[1]{(expanded version~\cite[#1]{companion})}
+\title{\PaperTitle}
+\author{Dave Goel}
+\date{\small $\vphantom{1}$\href{https://doi.org/10.5281/zenodo.24570831}{November 26, 2026, 21:48 UTC}\textsuperscript{\normalfont 1} \textperiodcentered{} \href{https://mathpreprints.org/CHTKA.KDNFE}{mathpreprints.org/CHTKA.KDNFE}}
+\begin{document}
+\maketitle
+\thispagestyle{empty}
+\interfootnotelinepenalty=10000
+\skip\footins=7pt plus 6pt minus 3pt
+\enlargethispage{28pt}
+\footnotetext[1]{\raggedright Public chronology (UTC; \href{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps}{timestamp proofs} on GitHub):
+\begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
+\item \textbf{2026-11-26, 21:48 UTC} --- v2.70: \href{https://doi.org/10.5281/zenodo.24570831}{doi:10.5281/zenodo.24570831} (latest \href{https://doi.org/10.5281/zenodo.24570830}{24570830}) $\cdot$ \href{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.70}{GitHub v2.70}
+\item \textbf{2026-11-27, 00:58 UTC} --- v2.80: \href{https://doi.org/10.5281/zenodo.24574005}{doi:10.5281/zenodo.24574005} $\cdot$ \href{https://hexagonmath.org/2611.01147}{Hexagon 2611.01147}
+\item \textbf{2026-12-20, 21:07 UTC} --- v2.81: \href{https://doi.org/10.5281/zenodo.25463005}{doi:10.5281/zenodo.25463005} $\cdot$ \href{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.81}{GitHub v2.81}
+\item \textbf{2026-12-22, 15:00 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25531479}{doi:10.5281/zenodo.25531479} $\cdot$ \href{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v3}{GitHub v3}
+\end{itemize}
+Expanded version, with further results~\cite{companion}: \url{https://doi.org/10.5281/zenodo.24570827}}
+\footnotetext[2]{\raggedright Lean~4 source: \url{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean} (checked with \texttt{lake comparator} using \texttt{nanoda}~0.4.32; Palomar entry \texttt{PALOMAR-2026-11-29-000143} v1 at \url{https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1} registers 8 selected statements, for Theorems 1 and 3 only, on tag \url{https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean} ). 189 of 214 checked statements are proved unconditionally (including Lemmas~4 and~5 and the sharpness in Theorem~3), and 25 (including Theorem~1, Theorem~2, the bounds in Theorem~3, Lemma~6, Proposition~7, and Lemma~8) are proved from four cited results (Robertson's inequality from de Branges (1985), the equality case of Bieberbach's second-coefficient bound from Bieberbach (1916) and Beliaev (2019, Theorem~3.3), the Marx--Strohh\"acker theorem from Marx (1933) and Strohh\"acker (1933), and the planar Riemann mapping theorem from Rudin (1987, Theorem~14.8)) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms).}
+\setcounter{footnote}{2}
+\begin{abstract}
+Let $f$ be meromorphic and one-to-one in the unit disk, with a simple pole
+at a point $p\in(0,1)$, $f(0)=0$ and $f'(0)=1$. Its Taylor coefficients
+$a_n$ at the origin satisfy the sharp bound
+$|a_n|\le A_n(p)=(1-p^{2n})/\bigl((1-p^2)p^{n-1}\bigr)$. Goodman conjectured this
+bound, and Jenkins showed that it follows from the Bieberbach conjecture, now de
+Branges' theorem. Let $h$
+be a holomorphic self-map of the disk with $h(0)=0$. Then $f\circ h$ may have
+poles, but it is holomorphic near $0$. In 2006 Avkhadiev and Wirths
+conjectured that its Taylor coefficients satisfy the same bound. Their 2009 book named this the
+generalized Goodman conjecture. It is the meromorphic counterpart of
+Rogosinski's generalized Bieberbach conjecture, which de Branges' work
+settled. It was known for $n\le2$,
+for $n=3$ with $p<0.7$, for $n\ge4$ with $p<1/(2n-2)$, and for some classes
+of $f$. We prove it for every $n$ and every $p$. The proof combines
+three tools: Rogosinski's reduction, by which the $n$th Taylor coefficient of $f\circ h$
+equals the $n$th coefficient of $Ef$, for a holomorphic $E$ with $|E|\le1$ that
+depends on $n$; Jenkins' conformal map of the disk slit along $[p,1)$ onto the disk, a map
+that fixes $0$ and has positive coefficients of $z,z^2,z^3,\dots$; and
+Robertson's inequality for odd univalent functions.
+For $n\ge2$, equality holds
+only when $f(z)=z/\bigl((1-pz)(1-z/p)\bigr)$ and $h$ is a rotation. As a
+consequence, we prove two conjectures of Avkhadiev and Wirths (2008): sharp bounds for the
+derivatives of a meromorphic map from the disk, or from a convex
+domain, into a simply connected domain of the sphere.\footnotemark[2]
+\end{abstract}
+\noindent{\small\textit{2020 Mathematics Subject Classification:} Primary 30C50; Secondary
+30C45, 30C80.}\par
+\noindent{\small\textit{Keywords:} meromorphic univalent functions,
+coefficient estimates, subordination, Schwarz--Pick inequalities,
+generalized Goodman conjecture.}\par
+
+\section{Introduction}\label{sec:intro}
+
+Let $\D=\{z:|z|<1\}$ and let $\Sc$ be the class of functions $F$ that are
+holomorphic and one-to-one in $\D$ with $F(0)=0$ and $F'(0)=1$. Here and
+below $[w^n]g$ denotes the coefficient of $w^n$ in the Taylor expansion of
+$g$ at the origin. De Branges proved in 1985 that every $F\in\Sc$ satisfies
+$|[w^n]F|\le n$~\cite{dB}.
+
+Fix $p\in(0,1)$. We write $\M(p)$ for the class of functions $f$ that are
+meromorphic and one-to-one in $\D$, have a simple pole at $p$ and no other
+pole, and satisfy $f(0)=0$, $f'(0)=1$. Such an $f$ is holomorphic in the disk
+$|z|<p$, so it has a Taylor expansion $f(z)=z+\sum_{n\ge2}a_nz^n$ there. The
+sharp bound for these coefficients is
+\begin{equation}\label{eq:An}
+|a_n|\le A_n(p):=\frac{1-p^{2n}}{(1-p^2)\,p^{n-1}}
+=p^{1-n}\sum_{j=0}^{n-1}p^{2j}\qquad(n\ge1),
+\end{equation}
+with equality for $n\ge2$ only for
+\begin{equation}\label{eq:fp}
+f_p(z)=\frac{z}{(1-pz)(1-z/p)} .
+\end{equation}
+Expanding~\eqref{eq:fp} as a product of two geometric series shows
+$[z^n]f_p=A_n(p)$. Goodman proved~\eqref{eq:An} when all the coefficients of $f$ are
+real, and conjectured it for all $f\in\M(p)$~\cite[Theorem~7 and p.~104]{Goo}.
+Jenkins showed that it follows from the Bieberbach
+conjecture~\cite[pp.~25--27]{Jen}; see also~\cite[Section~2.3]{AW09}.
+By de Branges' theorem, \eqref{eq:An} holds. Its equality statement also holds:
+Jenkins derived it from the equality case of the Bieberbach
+conjecture~\cite[p.~26]{Jen}, which de Branges proved~\cite[p.~151]{dB}. Theorem~\ref{thm:main}
+below, in its simplest case ($h(z)=z$ and no weight), proves this equality statement again; besides de Branges'
+theorem it uses only Bieberbach's equality case for the second coefficient.
+
+\paragraph{The conjecture.}
+Let $h$ be holomorphic in $\D$ with $|h|<1$ and $h(0)=0$; we call such $h$ a
+\emph{Schwarz function}. For $f\in\M(p)$ the composition $f\circ h$ is again
+meromorphic in $\D$. It has a pole at every point where $h$ takes the value
+$p$, and in general it is not one-to-one. It is, however, holomorphic in the
+disk $|z|<p$, because $|h(z)|\le|z|$ there by Schwarz's lemma. So $f\circ h$
+has a Taylor expansion at the origin, and its coefficients are the subject
+of the following conjecture.
+
+\begin{conjecture}[Avkhadiev and Wirths~\cite{AW06,AW09,AW13}]\label{conj:main}
+For every $p\in(0,1)$, every $f\in\M(p)$, every Schwarz function $h$ and
+every $n\ge1$,
+\[
+\bigl|[z^n](f\circ h)\bigr|\le A_n(p).
+\]
+\end{conjecture}
+
+Avkhadiev and Wirths stated it in 2006, in a geometric form, as
+inequality~(5) of~\cite{AW06} (Theorem~\ref{thm:geom} below). In their 2009
+monograph \emph{Schwarz--Pick Type Inequalities}~\cite[Section~8.3, pp.~131--138]{AW09},
+they named it the generalized Goodman conjecture and devoted half of the
+closing open-problems chapter to it, alongside the Krzy\.z and angle conjectures. Their 2013
+paper restates it for coefficients as Conjecture~1 of~\cite{AW13}, writing
+$h(z)=z\omega(z)$ with $|\omega|\le1$, and credits it to~\cite{AW06}. With $h(z)=z$
+it is the inequality~\eqref{eq:An}. It is the meromorphic counterpart of
+Rogosinski's generalized Bieberbach conjecture: if $F\in\Sc$ and $h$ is a
+Schwarz function, then $|[z^n](F\circ h)|\le n$~\cite{Rog}. The two bounds
+match, since $A_n(p)\to n$ as $p\to1$. De Branges' work also settles
+Rogosinski's conjecture: it proves Robertson's inequality for odd univalent
+functions~\cite[pp.~137--138]{dB}, which implies Rogosinski's conjecture
+(see~\cite[p.~172]{Sza}, and Lemmas~\ref{lem:transfer}
+and~\ref{lem:product} below).
+
+\paragraph{Earlier results.}
+Avkhadiev and Wirths proved the conjecture for $n=2$ and every $p$, for
+$n=3$ and $p<0.7$, and for each $n\ge4$ and $p<1/(2n-2)$~\cite[Theorem~8.3]{AW09},
+and for every $n$ and $p$ when the complement of $f(\D)$ is
+convex~\cite[Theorem~1]{AW07b} (see also~\cite[Theorem~8.4]{AW09}). That
+concave-domain case has been used to derive Bohr--Rogosinski inequalities
+for meromorphic subordination (for instance~\cite[Lemma~4.1]{AA}).
+In~\cite{AW13} they proved the conjecture for every $n$ when the complement of $f(\D)$
+belongs to one of two classes of starlike sets, and noted that the case
+of real coefficients was known~\cite[p.~143]{AW13}. Bhowmik and Parveen proved it for $n\ge3$ and $p\le1/3$ for a subclass of
+$\M(p)$ defined by a differential inequality~\cite{BP}; by contrast, a
+related $\lambda$-deformed coefficient conjecture ($\lambda<1$) for that
+subclass was recently disproved for $n=3$ and large $p$~\cite{LPW}.
+Figure~\ref{fig:before} compares these results with ours.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{fig/F1_before_after.pdf}
+\caption{The bound $A_n(p)$ of Conjecture~\ref{conj:main} for all $f\in\M(p)$:
+solid where a theorem states the bound, hatched elsewhere. Left: before this
+paper ($n=1$ is Schwarz's lemma; $n=2$; $n=3$ with $p<0.7$; $n\ge4$ with
+$p<1/(2n-2)$~\cite[Theorem~8.3]{AW09}). Right: after
+(Theorem~\ref{thm:main}). Rows $n=1,\dots,10$ are drawn; the pattern
+continues for all $n$. Results for special classes of $f$ (convex
+complements~\cite{AW07b}; two starlike
+classes, every $n$~\cite{AW13}; a subclass, $n\ge3$ and
+$p\le1/3$~\cite{BP}) are not shown.}\label{fig:before}
+\end{figure}
+
+\paragraph{Results.}
+We prove the conjecture in the following stronger form, which allows a
+bounded weight.
+
+\begin{theorem}\label{thm:main}
+Let $p\in(0,1)$, $f\in\M(p)$, $h$ a Schwarz function, and $e$ holomorphic in
+$\D$ with $|e|\le1$. Then for every $n\ge1$
+\[
+\bigl|[z^n]\,e(z)f(h(z))\bigr|\le A_n(p).
+\]
+With $e=1$ this is Conjecture~\ref{conj:main}. For $e=1$ and $n\ge2$,
+equality holds if and only if $f=f_p$ and $h(z)=\lambda z$ with $|\lambda|=1$.
+For $e=1$ and $n=1$, equality holds exactly when $h(z)=\lambda z$ with
+$|\lambda|=1$.
+\end{theorem}
+
+In the language of Robertson~\cite{Rob70}, who considered holomorphic $f$,
+Theorem~\ref{thm:main} bounds the coefficients of the functions $e\cdot(f\circ h)$
+quasi-subordinate to $f$.
+
+The original statement of 2006 is geometric. Let $\Pi\subset\Ch$ be a
+simply connected domain of the Riemann sphere whose complement has at least
+two points. For $w_0\in\Pi\cap\C$ let $R(w_0,\Pi)$ be the conformal radius of
+$\Pi$ at $w_0$, that is, $|\phi'(0)|$ for any conformal map $\phi$ of $\D$
+onto $\Pi$ with $\phi(0)=w_0$. Let $\delta_\Pi$ be the hyperbolic distance in $\Pi$,
+normalized by curvature $-4$, so that $\delta_\D(0,r)=\artanh r$.
+
+\begin{theorem}\label{thm:geom}
+Let $\Pi$ be as above with $\infty\in\Pi$, and let $G:\D\to\Pi$ be
+holomorphic, as a map into the sphere, with $w_0=G(0)\ne\infty$. Put
+$p=\tanh\delta_\Pi(w_0,\infty)$, a number in $(0,1)$. Then for every $n\ge1$
+\[
+\frac{|G^{(n)}(0)|}{n!}\le R(w_0,\Pi)\,\frac{1-p^{2n}}{(1-p^2)\,p^{n-1}}=R(w_0,\Pi)\,A_n(p) .
+\]
+For $n\ge2$ equality holds if and only if $G$ maps $\D$ one-to-one onto
+$\Pi$ and the complement of $\Pi$ is a line segment lying on a line
+through $w_0$.
+\end{theorem}
+
+In 2008 Avkhadiev and Wirths extended these estimates to maps defined on
+other domains, and proved them when the target is a concave domain, that
+is, when $\Pi$ is the complement of a compact convex set~\cite{AW08}. For a
+general simply connected target they stated two conjectures, one for maps
+on the disk and one for maps on convex domains~\cite[Conjectures~1 and~2]{AW08}.
+Theorem~\ref{thm:deriv} below, a consequence of Theorem~\ref{thm:main},
+proves both.
+
+Again let $\Pi\subset\Ch$ be a simply connected domain whose complement has at least
+two points. For a simply connected domain $\Omega\ne\C$, a point $z_0\in\Omega$ and a meromorphic map
+$G:\Omega\to\Pi$ with $w_0=G(z_0)$ finite, put $R_s=R(z_0,\Omega)$ and
+$R_t=R(w_0,\Pi)$, the conformal radii of the source and of the target. Let $p=\tanh\delta_\Pi(w_0,\infty)$ if $\infty\in\Pi$, and
+$p=1$ otherwise; we put $A_k(1)=k$, the limit of $A_k(p)$ as $p\to1$. For
+$0\le r\le1$ define
+\begin{equation}\label{eq:Dn}
+D_n(p,r)=\sum_{k=1}^n\binom{n-1}{k-1}r^{n-k}A_k(p)
+=\frac{(r+1/p)^{n-1}-p^2(r+p)^{n-1}}{1-p^2},
+\end{equation}
+where the second expression, for $0<p<1$, follows from
+$A_k(p)=(p^{1-k}-p^{k+1})/(1-p^2)$ and the binomial theorem.
+
+\begin{theorem}\label{thm:deriv}
+Let $\Pi\subset\Ch$ be a simply connected domain whose complement has at least two points,
+let $\Omega$, $z_0$, $G$, $R_s$, $R_t$ and $p$ be as just defined, and let
+$n\ge2$.
+\begin{enumerate}
+\item[(a)] If $\Omega=\D$, then
+$R_s^n|G^{(n)}(z_0)|/(n!\,R_t)\le D_n(p,|z_0|)$.
+\item[(b)] If $\Omega\ne\C$ is convex, then
+$R_s^n|G^{(n)}(z_0)|/(n!\,R_t)\le D_n(p,1)$.
+\end{enumerate}
+Both bounds are sharp for every $p$ and $n$. Maps that attain them
+(Section~\ref{sec:deriv}) are built from $f_p$; for $p=1$,
+$f_1(z)=z/(1-z)^2$ is the Koebe function.
+\end{theorem}
+
+For planar targets ($p=1$) both bounds were known: (a) is
+\cite[Theorem~2]{AW03} and (b) is in~\cite{AW07}; for concave $\Pi$ both are
+in~\cite{AW08}. Part~(a) is~\cite[Conjecture~1]{AW08} and part~(b)
+is~\cite[Conjecture~2]{AW08}. The new content is the case where
+$\infty\in\Pi$ and $\Pi$ is not concave. Part~(a) for $n=2$, for $n=3$ with $p<0.7$,
+and for $n\ge4$ with $p<1/(2n-2)$ also follows from~\cite[Theorem~8.3]{AW09}
+by the argument of Section~\ref{sec:deriv}.
+
+\paragraph{The idea of the proof.}
+Three steps reduce Theorem~\ref{thm:main} to classical facts. First, the
+coefficient $[z^n]\,e\,(f\circ h)$ equals $[w^n]\,E f$ for a holomorphic $E$
+with $|E|\le1$ (Lemma~\ref{lem:transfer}); for $e=1$ this is due to
+Rogosinski~\cite{Rog}, see also Szapiel~\cite{Sza}. So the inner map disappears and only a bounded factor
+remains. Second, there is a conformal map $q$ of the slit disk
+$\D\setminus[p,1)$ onto $\D$, built from the Joukowski map and one affine
+map. The coefficient of $z^n$ in $q$ is positive for every $n\ge1$
+(Lemma~\ref{lem:slit}; Jenkins~\cite[p.~25]{Jen}). The function $(f\circ q^{-1})/R$, where
+$R=R(0,\D\setminus[p,1))=4p/(1+p)^2$ is the conformal radius of $\D\setminus[p,1)$ at $0$, has no
+pole and lies in $\Sc$. Third, for $F\in\Sc$ and $|E|\le1$ one has
+$|[w^k]FE|\le k$, a consequence of Robertson's inequality
+(Lemma~\ref{lem:product}). For $F=(f\circ q^{-1})/R$ and $\Phi=F\cdot(E\circ q^{-1})$ this gives
+$|[w^k]\Phi|\le k$, and $Ef=R\,\Phi\circ q$ on $\D\setminus[p,1)$. Since every power $q^k$ has nonnegative
+coefficients, summing these estimates bounds $|[z^n]\,e\,(f\circ h)|$ by the coefficient of $z^n$ in
+$R\sum_kk\,q^k$,
+and this series is exactly $f_p$ of~\eqref{eq:fp}.
+
+For a general weight $e$ we prove the first step by duality. The third step is classical (Robertson, MacGregor). With $e=1$
+and $h(z)=z$, the second and third steps are Jenkins' proof
+of~\eqref{eq:An}~\cite[pp.~25--26]{Jen}, which assumed the Bieberbach conjecture
+$|[w^k]F|\le k$, now de Branges' theorem. The point of the proof is
+that the second and third steps tolerate a bounded factor $E$, and the first
+step turns the composition with $h$ into exactly such a factor.
+
+\section{Three lemmas}\label{sec:lemmas}
+
+\begin{lemma}[transfer]\label{lem:transfer}
+Let $h$ be a Schwarz function, $e$ holomorphic in $\D$ with $|e|\le1$, and
+$n\ge0$. There is a holomorphic $E$ in $\D$ with $|E|\le1$ such that
+\[
+[z^n]\,e(z)\,g(h(z))=[w^n]\,E(w)g(w)
+\]
+for every function $g$ holomorphic near $0$. Moreover $E(0)=e(0)h'(0)^n$.
+\end{lemma}
+
+\begin{proof}
+Write $g(w)=\sum_{j\ge0}g_jw^j$ near $0$. Since $h^j=O(z^j)$, only $j\le n$
+contribute, and
+$[z^n]\,e\,g(h)=\sum_{j=0}^ng_j\Lambda(w^j)$, where
+$\Lambda(P)=[z^n]\,e(z)P(h(z))$ for polynomials $P$. We claim
+$|\Lambda(P)|\le\|P\|_1$, the norm of $P$ in $L^1$ of the normalized arc
+measure $\sigma$ on the unit circle $\T$. Let $U$ be the Poisson integral of
+$|P|$ on $\T$. Since $|P|$ is subharmonic, $|P|\le U$ in $\D$, and $U\circ h$
+is harmonic. By Cauchy's formula on the circle of radius $r<1$,
+\[
+r^n|\Lambda(P)|\le\int_\T|P(h(r\zeta))|\,d\sigma(\zeta)
+\le\int_\T U(h(r\zeta))\,d\sigma(\zeta)=U(h(0))=U(0)=\|P\|_1 ,
+\]
+where the first step uses $|e|\le1$. Letting $r\to1$ proves the claim. By the Hahn--Banach theorem and the duality
+of $L^1$ and $L^\infty$ there is $v\in L^\infty(\T)$, $\|v\|_\infty\le1$,
+with $\Lambda(P)=\int_\T vP\,d\sigma$ for every polynomial $P$. As
+$\Lambda(w^j)=0$ for $j>n$, the function $w^nv(w)$ has no Fourier
+coefficients of negative index, so it is the boundary function of a
+holomorphic $E$ with $|E|\le1$. For $0\le j\le n$ the coefficient of
+$w^{n-j}$ in $E$ is $\int_\T w^nv\,\overline w^{\,n-j}\,d\sigma
+=\int_\T v\,w^j\,d\sigma=\Lambda(w^j)$. Hence
+$\sum_{j\le n}g_j\Lambda(w^j)=[w^n]\,Eg$, and
+$E(0)=\Lambda(w^n)=e(0)h'(0)^n$.
+\end{proof}
+
+For $e=1$ there is an explicit $E$, which avoids the duality argument. If $n=0$, then $E=1$. For $n\ge1$, put
+$c_j=[z^n]h^j$ and $Q(w)=\sum_{j=1}^nc_jw^{n-j}$. Then
+$[z^n]\,g(h)=\sum_jg_jc_j=[w^n]\,Qg$, so $E=Q$ works once we know $|Q|\le1$. For $|t|=1$ the function $(1+th)/(1-th)$ has
+positive real part and value $1$ at the origin, and its coefficient of
+$z^n$ is $2\sum_jc_jt^j$; Carath\'eodory's inequality bounds it by $2$.
+Taking $t=1/w$ with $|w|=1$ gives $|Q(w)|\le1$ on $\T$, hence in $\D$. This is
+Rogosinski's argument~\cite[(1.1.3) and Lemma~2]{Rog}. Szapiel~\cite[p.~172, (5)]{Sza}
+proves an equivalent bound by the subordination principle and Schwarz's lemma.
+
+\begin{lemma}[Jenkins' slit map]\label{lem:slit}
+Let $J(z)=z+1/z$, $B=J(p)=p+1/p$ and $R=4/(B+2)$. There is a conformal map
+$q$ of $\D\setminus[p,1)$ onto $\D$ with $q(0)=0$ and
+\begin{equation}\label{eq:slit}
+J(q(z))+2=R\,\bigl(J(z)+2\bigr).
+\end{equation}
+The coefficient of $z^n$ in $q$ is positive for every $n\ge1$, and
+\begin{equation}\label{eq:majorant}
+R\sum_{k\ge1}k\,q(z)^k=f_p(z)\quad\text{near }0 .
+\end{equation}
+\end{lemma}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.78\textwidth]{fig/F2_slit_map.pdf}
+\caption{The slit map $q$ of Lemma~\ref{lem:slit} for $p=1/2$: circles and
+radii of the slit disk (left) and their images (right). The two edges of
+the slit (heavy, left) go to the heavy arc of the unit circle around $1$
+(right). The coefficient of $z^n$ in $q$ is positive for every $n\ge1$, so the
+estimates of Lemma~\ref{lem:product} are summed with nonnegative weights
+(Proposition~\ref{prop:core}).}\label{fig:slit}
+\end{figure}
+
+\begin{proof}
+The Joukowski map $J$ sends $\D$ one-to-one onto $\Ch\setminus[-2,2]$, with
+$J(0)=\infty$. On the radius $[p,1)$ it decreases from $B$ to $2$, so it sends
+$\D\setminus[p,1)$ onto $\Ch\setminus[-2,B]$. The affine map
+$x\mapsto R(x+2)-2$ fixes $-2$ and $\infty$ and sends $B$ to $2$, so it maps
+$\Ch\setminus[-2,B]$ onto $\Ch\setminus[-2,2]$. Composing with $J^{-1}$
+gives $q$ (Figure~\ref{fig:slit}). It fixes $0$: $J$ sends $0$ to $\infty$,
+the affine map fixes $\infty$, and $J^{-1}$ sends $\infty$ to $0$.
+Comparing the poles at $0$ in~\eqref{eq:slit} gives $q'(0)=1/R$; so
+$R=\chi'(0)$, where $\chi=q^{-1}$, is the conformal radius of
+$\D\setminus[p,1)$ at $0$.
+
+Since $J(z)+2=(1+z)^2/z$, identity~\eqref{eq:slit} reads
+$z(1+q)^2=Rq(1+z)^2$. Put $c=1/R-1=(1-p)^2/(4p)>0$. Then
+$q(1+z)^2-z(1+q)^2=c\,z(1+q)^2$, and the left side factors as
+$(q-z)(1-zq)$. Hence, near $0$,
+\[
+q=z+c\,z\,\frac{(1+q)^2}{1-zq}=z+c\,z\,(1+q)^2\sum_{m\ge0}(zq)^m .
+\]
+Write $q=\sum_{j\ge1}q_jz^j$. Then $q_1=1+c$, and for $n\ge2$ the coefficient
+$q_n$ is a polynomial with nonnegative coefficients in $c,q_1,\dots,q_{n-1}$
+that contains the term $2c\,q_{n-1}$. By induction every $q_n$ is positive.
+
+Finally $\sum_kkq^k=q/(1-q)^2=1/(J(q)-2)$, and by~\eqref{eq:slit}
+$J(q)-2=R\,(J(z)-B)$, because $4/R=B+2$. So
+$R\sum_kkq^k=1/(J(z)-B)=z/(1-Bz+z^2)=f_p(z)$.
+\end{proof}
+
+\begin{lemma}[product estimate]\label{lem:product}
+Let $F\in\Sc$ and let $E$ be holomorphic in $\D$ with $|E|\le1$. Then
+$|[w^k]\,FE|\le k$ for every $k\ge1$.
+\end{lemma}
+
+\begin{proof}
+Since $F(w)/w$ has no zeros, $F(w)=wM(w)^2$ with $M$ holomorphic and
+$M(0)=1$. The odd function $F_2(z)=zM(z^2)$ satisfies
+$F_2(z)^2=F(z^2)$ and is one-to-one: if $F_2(z_1)=F_2(z_2)$ then
+$z_1^2=z_2^2$, and $z_2=-z_1\ne0$ would give
+$F_2(z_1)=-F_2(z_1)=0$, which is impossible, since $F_2$
+vanishes only at $0$. Write
+$M(w)=\sum_{j\ge0}b_jw^j$, so $b_j$ is the coefficient of $z^{2j+1}$ in
+$F_2$. Robertson's inequality, proved by de Branges~\cite{dB}, states
+$\sum_{j=0}^{k-1}|b_j|^2\le k$. Let $M_k=\sum_{j<k}b_jw^j$. Only these terms
+of $M$ reach the coefficient of $w^{k-1}$, so
+\[
+[w^k]\,FE=[w^{k-1}]\,M^2E=[w^{k-1}]\,(M_kE)\,M_k .
+\]
+By the Cauchy--Schwarz inequality for coefficients this is at most
+$\|M_kE\|_{H^2}\|M_k\|_{H^2}\le\|M_k\|_{H^2}^2=\sum_{j<k}|b_j|^2\le k$.
+\end{proof}
+
+With $E=1$ this is Robertson's observation that his inequality implies
+Bieberbach's~\cite{Rob}; see~\cite[p.~138]{dB}. The form with a bounded
+factor $E$ is in~\cite[p.~256]{Fri}, where it is credited to MacGregor~\cite{MacG}.
+
+\section{Proof of Theorem~\ref{thm:main}}\label{sec:proof}
+
+\begin{proposition}\label{prop:core}
+Let $f\in\M(p)$ and let $E$ be holomorphic in $\D$ with $|E|\le1$. Then for
+every $n\ge1$
+\[
+\bigl|[z^n]\,E f\bigr|\le A_n(p)-R\,q_n\,\bigl(1-|E(0)|\bigr),
+\]
+where $R$ and $q_n=[z^n]q>0$ are as in Lemma~\ref{lem:slit}.
+\end{proposition}
+
+\begin{proof}
+Let $\chi=q^{-1}$, which maps $\D$ conformally onto $\D\setminus[p,1)$, with
+$\chi(0)=0$ and $\chi'(0)=R$. Since $f$ has its only pole at $p\notin\chi(\D)$,
+the function $F=(f\circ\chi)/R$ is holomorphic and one-to-one in $\D$, with
+$F(0)=0$ and $F'(0)=1$; so $F\in\Sc$. The function $\Phi=F\cdot(E\circ\chi)$
+satisfies $|[w^k]\Phi|\le k$ by Lemma~\ref{lem:product}, and
+$[w^1]\Phi=E(0)$. On $\D\setminus[p,1)$ we have $Ef=R\,\Phi\circ q$.
+Here $f$, $E$ and $q$ are functions of $z$, while $F$ and $\Phi$ are
+functions of $w=q(z)$. Writing $\Phi(w)=\sum_kd_kw^k$ and using
+$q(z)^k=O(z^k)$,
+\[
+[z^n]\,Ef=R\sum_{k=1}^nd_k\,[z^n]q^k .
+\]
+All the numbers $[z^n]q^k$ are nonnegative by Lemma~\ref{lem:slit}. Hence
+\[
+\bigl|[z^n]\,Ef\bigr|\le R\Bigl(|E(0)|\,q_n+\sum_{k=2}^nk\,[z^n]q^k\Bigr)
+=R\sum_{k=1}^nk\,[z^n]q^k-Rq_n\bigl(1-|E(0)|\bigr),
+\]
+and $R\sum_{k=1}^nk\,[z^n]q^k=[z^n]f_p=A_n(p)$ by~\eqref{eq:majorant}.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}]
+Lemma~\ref{lem:transfer} with $g=f$ gives $[z^n]\,e\,f(h)=[w^n]\,E(w)f(w)$
+for some $|E|\le1$. This is the coefficient bounded in
+Proposition~\ref{prop:core}, and that proposition gives the bound.
+
+Now let $e=1$. Then $E(0)=h'(0)^n$, and by Proposition~\ref{prop:core}
+equality forces $|h'(0)|=1$, so $h(z)=\lambda z$ with $|\lambda|=1$ by
+Schwarz's lemma. Conversely, for such $h$, $[z^n]f(\lambda z)=\lambda^na_n$.
+For $n=1$ this has modulus $1=A_1(p)$ for every $f$. For $n\ge2$ we must
+decide when $|a_n|=A_n(p)$. Since $a_n=[z^n]f$, Proposition~\ref{prop:core}
+applies with $E=1$; then $\Phi=F$, and
+equality in the proof of Proposition~\ref{prop:core} requires
+$|d_2|=|[w^2]F|=2$, because $[z^n]q^2>0$ for $n\ge2$. By the equality case of
+Bieberbach's inequality for the second coefficient~\cite{Bie}, $F(w)=w/(1-\eta w)^2$
+with $|\eta|=1$, so $d_k=k\eta^{k-1}$. Equality in the triangle inequality
+requires $d_1$ and $d_2$ to have the same argument, so $\eta=1$, $F$ is the
+Koebe function, and $f=R\,F\circ q=R\,q/(1-q)^2=f_p$ by~\eqref{eq:majorant}.
+Conversely $f=f_p$ and $h(z)=\lambda z$ with $|\lambda|=1$ give equality, since
+$|[z^n]f_p(\lambda z)|=A_n(p)$.
+\end{proof}
+
+\section{The geometric form}\label{sec:geom}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.7\textwidth]{fig/F3_extremal.pdf}
+\caption{The image $f_p(\D)$ of the extremal function, for $p=1/2$ (the
+case of equality in Theorems~\ref{thm:main} and~\ref{thm:geom}): $f_p$ maps
+$\D$ onto the sphere minus the heavy segment $[-2,-2/9]$, whose line passes
+through $f_p(0)=0$. The curves are images of the circles $|z|=0.25$, $0.7$
+and $0.85$.}\label{fig:extremal}
+\end{figure}
+
+\begin{proof}[Proof of Theorem~\ref{thm:geom}]
+Let $\phi:\D\to\Pi$ be a conformal map with $\phi(0)=w_0$; after a rotation of
+$\D$ the point $\phi^{-1}(\infty)$ lies in $(0,1)$. Conformal maps preserve
+hyperbolic distance, so $\delta_\D(0,\phi^{-1}(\infty))=\delta_\Pi(w_0,\infty)
+=\artanh p$, that is, $\phi^{-1}(\infty)=p$. Put $a=\phi'(0)$ and
+$f=(\phi-w_0)/a$, so $f\in\M(p)$ and $|a|=R(w_0,\Pi)$. The map
+$h=\phi^{-1}\circ G$ is a Schwarz function; at the poles of $G$ it is
+holomorphic because $\phi^{-1}$ is holomorphic at $\infty$ in the spherical
+coordinate. Near $0$ we have $G=w_0+a\,f\circ h$, so
+$G^{(n)}(0)/n!=a\,[z^n](f\circ h)$, and Theorem~\ref{thm:main} gives the
+bound.
+
+Let $n\ge2$. By Theorem~\ref{thm:main}, equality holds exactly when $f=f_p$
+and $h$ is a rotation, that is, when $G$ maps $\D$ conformally onto
+$\Pi=w_0+a\,f_p(\D)$. Since $f_p=1/(J-B)$ and $J(\D)=\Ch\setminus[-2,2]$,
+the complement of $f_p(\D)$ is the segment $[-1/(B-2),-1/(B+2)]$, whose
+line, the real axis, passes through $0=f_p(0)$ (Figure~\ref{fig:extremal}). So the complement of $\Pi$ is a
+segment on a line through $w_0$. Conversely, let the complement of $\Pi$ be a
+segment on a line through $w_0\in\Pi$, with endpoints at distances
+$0<\ell_1<\ell_2$ from $w_0$. Put
+\[
+p=\frac{\sqrt{\ell_2}-\sqrt{\ell_1}}{\sqrt{\ell_2}+\sqrt{\ell_1}},\qquad |a|=\frac{4\ell_1\ell_2}{\ell_2-\ell_1},
+\]
+and choose the argument of $a$ so that $a/|a|=(w_0-\xi)/\ell_1$, where
+$\xi$ is the endpoint nearer to $w_0$; that is, $a$ points from
+$\xi$ towards $w_0$. With $B=p+1/p$ one
+checks $|a|/(B+2)=\ell_1$ and $|a|/(B-2)=\ell_2$, so $w_0+a f_p$ maps $\D$ onto $\Pi$. Since this map sends $p$ to $\infty$, this $p$
+is $\tanh\delta_\Pi(w_0,\infty)$, and $|a|=R(w_0,\Pi)$.
+Every conformal map of $\D$ onto $\Pi$ sending $0$ to $w_0$ is this map
+composed with a rotation, and attains equality for every $n$.
+\end{proof}
+
+\section{The two conjectures of 2008: proof of Theorem~\ref{thm:deriv}}\label{sec:deriv}
+
+The planar case $p=1$ uses the weighted form of Rogosinski's estimate,
+$|[z^k]\,E\,(F\circ h)|\le k$ for $F\in\Sc$ and $|E|\le1$, which follows from
+Lemmas~\ref{lem:transfer} and~\ref{lem:product}; for $0<p<1$ we use
+Theorem~\ref{thm:main}. In both
+cases we need the following consequence.
+
+\begin{lemma}\label{lem:centered}
+Let $\Omega$, $z_0$, $G$, $\Pi$, $R_s$, $R_t$ and $p$ be as in
+Theorem~\ref{thm:deriv}, let $\phi:\D\to\Omega$ be conformal with
+$\phi(0)=z_0$ and $\phi'(0)=R_s$, and let $H=(G\circ\phi-w_0)/R_t$. Then $|[z^k]\,EH|\le A_k(p)$ for every $k\ge1$
+and every holomorphic $E$ with $|E|\le1$.
+\end{lemma}
+
+\begin{proof}
+Let $\psi:\D\to\Pi$ be conformal with $\psi(0)=w_0$, rotated so that
+$\psi^{-1}(\infty)=p$ when $\infty\in\Pi$. Then $\psi=w_0+a\,f$ with $|a|=R_t$
+and $f\in\M(p)$, or $f\in\Sc$ if $\infty\notin\Pi$. The map
+$h=\psi^{-1}\circ G\circ\phi$ is a Schwarz function and $H=(a/R_t)\,f\circ h$.
+Theorem~\ref{thm:main}, or Lemmas~\ref{lem:transfer} and~\ref{lem:product}
+when $p=1$, give the bound.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deriv}(a)]
+Take $\phi(z)=(z_0+z)/(1+\overline{z_0}z)$, so $R_s=1-|z_0|^2$ and
+$\phi^{-1}(z_0+R_sx)=x/(1-\overline{z_0}x)$. Hence
+$G(z_0+R_sx)=w_0+R_t\,H\bigl(x/(1-\overline{z_0}x)\bigr)$, and since
+$[x^n](x/(1-\overline{z_0}x))^k=\binom{n-1}{k-1}\overline{z_0}^{\,n-k}$,
+\[
+\frac{R_s^nG^{(n)}(z_0)}{n!\,R_t}=\sum_{k=1}^n\binom{n-1}{k-1}\overline{z_0}^{\,n-k}\,[z^k]H .
+\]
+Lemma~\ref{lem:centered} with $E=1$ gives the bound $D_n(p,|z_0|)$. For
+sharpness take $z_0=r\ge0$, $\Pi=f_p(\D)$ and $G=f_p\circ\phi^{-1}$; then
+$R_t=1$, $H=f_p$, and every term is nonnegative, so equality holds. Rotations of $\D$ give
+the other $z_0$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:deriv}(b)]
+Let $\phi$ be as in Lemma~\ref{lem:centered} and $s=(\phi-z_0)/R_s$, a
+normalized convex map. Then $G(z_0+R_sx)=w_0+R_tH(s^{-1}(x))$, and the
+Lagrange inversion formula gives
+\[
+\frac{R_s^nG^{(n)}(z_0)}{n!\,R_t}=[x^n]\,H(s^{-1}(x))
+=\frac1n\,[z^{n-1}]\,H'(z)\Bigl(\frac{z}{s(z)}\Bigr)^n .
+\]
+By the Marx--Strohh\"acker theorem~\cite{Marx,Str}, $\Real(s(z)/z)>1/2$; inversion maps this half-plane into the disk
+$|w-1|<1$, so by Schwarz's lemma $z/s(z)=1+zv(z)$ with $|v|\le1$. Expanding
+$(1+zv)^n=\sum_j\binom nj z^jv^j$, the term with $v^n$ does not reach
+$z^{n-1}$, and since $[z^{n-1}]\,H'z^jv^j=[z^{k-1}]\,H'v^j$ with $k=n-j\ge1$, the
+others are $\binom nj[z^{k-1}]\,H'v^j$.
+
+For holomorphic $E=\sum\varepsilon_iz^i$ with $|E|\le1$, let
+$\widetilde E=\sum_{i<k}(1-i/k)\varepsilon_iz^i$ be its Fej\'er mean of order
+$k$. It is $\widetilde E(z)=\int_\T E(z\overline\zeta)\,K_k(\zeta)\,d\sigma(\zeta)$ with the
+Fej\'er kernel $K_k(\zeta)=\sum_{|i|<k}(1-|i|/k)\zeta^i\ge0$, which has
+$\int_\T K_k\,d\sigma=1$; so $|\widetilde E|\le1$. We need $\widetilde E$ because
+Lemma~\ref{lem:centered} bounds the coefficients of $EH$, while the Lagrange
+inversion formula produces $H'$. Writing $H=\sum_m\eta_mz^m$ (so $\eta_0=0$), both
+$[z^{k-1}]\,H'E$ and $k\,[z^k]\,H\widetilde E$ equal
+$\sum_{m=1}^k m\,\eta_m\varepsilon_{k-m}$, so
+$|[z^{k-1}]\,H'E|\le kA_k(p)$ by Lemma~\ref{lem:centered}. We apply this
+with $E=v^j$ and $k=n-j$. Since $\frac1n\binom nj k=\binom{n-1}{k-1}$,
+summing over $j$ gives the bound $D_n(p,1)$.
+
+For sharpness take $z_0=0$ and $\phi(z)=z/(1+z)$, which maps $\D$ onto the
+half-plane $\Real x<1/2$ with $R_s=1$, and $G=f_p\circ\phi^{-1}$. Then
+$R_t=1$, $\phi^{-1}(x)=x/(1-x)$, and
+$[x^n]f_p(x/(1-x))=\sum_k\binom{n-1}{k-1}A_k(p)=D_n(p,1)$.
+\end{proof}
+
+
+\section{Discussion}\label{sec:discussion}
+Theorem~\ref{thm:main} settles the generalized Goodman conjecture for every $n$
+and every $p$, in a stronger weighted form; Figure~\ref{fig:before} shows what
+was known before. For $e=1$ and $n\ge2$ only $f=f_p$ with a rotation $h$ attains
+the bound, and Theorem~\ref{thm:deriv} resolves both derivative conjectures of
+2008.
+
+Several natural questions lie just beyond these theorems. If the inner map $h$
+has a zero of order at least $d$ at the origin and $n\ge d$, then
+$|[z^n](f\circ h)|\le A_m(p)$ with $m=\lfloor n/d\rfloor$, and equality occurs
+precisely when $m$ divides $n$, for example for $f_p$ and
+$h(z)=z^{n/m}$~\Further{Theorem~12}; for $d=2$ and $n=5$ we determine the exact
+maximum~\Further{Proposition~13}. Finding the sharp bound when $m$ does not
+divide $n$ remains open, beginning with $d=2$ and $n=7$.
+
+One can also ask how rigid the extremal maps are. For $n\ge2$, if
+$|[z^n](f\circ h)|\ge A_n(p)-\varepsilon$, then $f$ lies within
+$C\varepsilon^{1/2}$ of $f_p$ in the chordal metric on the disk $|z|\le r$ for
+any $r<1$, where $C$ depends only on $n$, $p$ and $r$, and the exponent $1/2$ is
+sharp~\Further{Theorems~16 and~17}. The optimal constants $C$ are not known.
+
+Finally, for meromorphic maps from an arbitrary simply connected source domain
+$\Omega$ whose complement has at least two points, the bound of
+Theorem~\ref{thm:deriv}(a) persists with $|z_0|$ replaced by
+$\tau(\Omega,z_0)=\sup_{w\in\D}|R_s/(\phi(w)-z_0)-1/w|$, where $\phi$ maps $\D$
+conformally onto $\Omega$ with $\phi(0)=z_0$ and $\phi'(0)=R_s>0$; this quantity
+equals $|z_0|$ for the disk and is at most $1$ when $\Omega$ is
+convex~\Further{Theorem~19}. For $n\ge2$ we characterize the extremal maps when
+the target contains $\infty$~\Further{Theorem~20 and Corollary~21}, whereas the
+extremal maps for a general source domain and a planar target remain to be
+identified.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, steered by the author in a continuous critical dialogue, variously with Google's Gemini, Anthropic's Claude and OpenAI's ChatGPT. The author takes full responsibility for the paper.
+
+{\small
+\begin{thebibliography}{99}\setlength{\itemsep}{0pt}
+\bibitem{AA} V.~Allu and V.~Arora, \emph{Bohr--Rogosinski type inequalities for concave univalent functions}, J. Math. Anal. Appl. \textbf{520} (2023), no.~1, Paper No.~126845.
+\bibitem{AW03} F.~G. Avkhadiev and K.-J. Wirths, \emph{Punishing factors for angles}, Comput. Methods Funct. Theory \textbf{3} (2003), no.~1, 127--141.
+\bibitem{AW06} F.~G. Avkhadiev and K.-J. Wirths, \emph{Punishing factors for finitely connected domains}, Monatsh. Math. \textbf{147} (2006), 103--115.
+\bibitem{AW07} F.~G. Avkhadiev and K.-J. Wirths, \emph{Punishing factors and Chua's conjecture}, Bull. Belg. Math. Soc. Simon Stevin \textbf{14} (2007), 333--340.
+\bibitem{AW07b} F.~G. Avkhadiev and K.-J. Wirths, \emph{Subordination under concave univalent functions}, Complex Var. Elliptic Equ. \textbf{52} (2007), no.~4, 299--305.
+\bibitem{AW08} F.~G. Avkhadiev and K.-J. Wirths, \emph{Estimates of the derivatives of meromorphic maps from convex domains into concave domains}, Comput. Methods Funct. Theory \textbf{8} (2008), 107--119.
+\bibitem{AW09} F.~G. Avkhadiev and K.-J. Wirths, \emph{Schwarz--Pick Type Inequalities}, Frontiers in Mathematics, Birkh\"auser, Basel, 2009.
+\bibitem{AW13} F.~G. Avkhadiev and K.-J. Wirths, \emph{Starlike cases of the generalized Goodman conjecture}, Lobachevskii J. Math. \textbf{34} (2013), 142--147.
+\bibitem{BP} B.~Bhowmik and F.~Parveen, \emph{On some results for a subclass of meromorphic univalent functions with nonzero pole}, Results Math. \textbf{74} (2019), no.~4, Paper No.~195.
+\bibitem{Bie} L.~Bieberbach, \emph{\"Uber die Koeffizienten derjenigen Potenzreihen, welche eine schlichte Abbildung des Einheitskreises vermitteln}, S.-B. Preuss. Akad. Wiss. (1916), 940--955.
+\bibitem{dB} L.~de Branges, \emph{A proof of the Bieberbach conjecture}, Acta Math. \textbf{154} (1985), 137--152.
+\bibitem{Fri} S.~Friedland, \emph{On a conjecture of Robertson}, Arch. Rational Mech. Anal. \textbf{37} (1970), 255--261.
+\bibitem{companion} D.~Goel, \emph{The Avkhadiev--Wirths (2006) generalized Goodman conjecture is true, and other miscellanea}, expanded version of this paper, November 2026, \url{https://doi.org/10.5281/zenodo.24570827}
+\bibitem{Goo} A.~W. Goodman, \emph{Functions typically-real and meromorphic in the unit circle}, Trans. Amer. Math. Soc. \textbf{81} (1956), no.~1, 92--105.
+\bibitem{Jen} J.~A. Jenkins, \emph{On a conjecture of Goodman concerning meromorphic univalent functions}, Michigan Math. J. \textbf{9} (1962), 25--27.
+\bibitem{LPW} L.~Li, S.~Ponnusamy and K.-J. Wirths, \emph{An elementary counterexample to a coefficient conjecture}, Comput. Methods Funct. Theory \textbf{24} (2024), no.~1, 229--239.
+\bibitem{MacG} T.~H. MacGregor, \emph{Majorization by univalent functions}, Duke Math. J. \textbf{34} (1967), 95--102.
+\bibitem{Marx} A.~Marx, \emph{Untersuchungen \"uber schlichte Abbildungen}, Math. Ann. \textbf{107} (1933), 40--67.
+\bibitem{Rob} M.~S. Robertson, \emph{A remark on the odd schlicht functions}, Bull. Amer. Math. Soc. \textbf{42} (1936), 366--370.
+\bibitem{Rob70} M.~S. Robertson, \emph{Quasi-subordination and coefficient conjectures}, Bull. Amer. Math. Soc. \textbf{76} (1970), no.~1, 1--9.
+\bibitem{Rog} W.~Rogosinski, \emph{On the coefficients of subordinate functions}, Proc. London Math. Soc. (2) \textbf{48} (1943), 48--82.
+\bibitem{Str} E.~Strohh\"acker, \emph{Beitr\"age zur Theorie der schlichten Funktionen}, Math. Z. \textbf{37} (1933), 356--380.
+\bibitem{Sza} W.~Szapiel, \emph{A new approach to the Krzy\.z conjecture}, Ann. Univ. Mariae Curie-Sk\l odowska Sect. A \textbf{48} (1994), 169--192.
+\end{thebibliography}
+}
+\end{document}
