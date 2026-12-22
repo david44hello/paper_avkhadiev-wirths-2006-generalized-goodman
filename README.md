@@ -7,7 +7,7 @@
 **Preprint (Zenodo, v4):** [https://doi.org/10.5281/zenodo.25531479](https://doi.org/10.5281/zenodo.25531479)  
 **Preprint (Zenodo, v2.81):** [https://doi.org/10.5281/zenodo.25463005](https://doi.org/10.5281/zenodo.25463005)  
 **Preprint (Zenodo, v2.80):** [https://doi.org/10.5281/zenodo.24574005](https://doi.org/10.5281/zenodo.24574005) · **v2.70:** [https://doi.org/10.5281/zenodo.24570831](https://doi.org/10.5281/zenodo.24570831)  
-**Expanded Version (with further results):** [https://doi.org/10.5281/zenodo.24570827](https://doi.org/10.5281/zenodo.24570827)  
+**Expanded version (with further results), v3:** [https://hexagonmath.org/2611.01146](https://hexagonmath.org/2611.01146) · [https://mathpreprints.org/WSZHC.DHFMQ](https://mathpreprints.org/WSZHC.DHFMQ) · [https://doi.org/10.5281/zenodo.25542663](https://doi.org/10.5281/zenodo.25542663)  
 **Lean 4 Formalization (tag `v2.71`):** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean)  
 **Palomar Registration (8 selected statements on tag `v2.71`):** [https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1)  
 **Cryptographic Timestamps:** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps)
@@ -24,6 +24,7 @@ Lean 4 source: https://github.com/david44hello/paper_avkhadiev-wirths-2006-gener
 
 - `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v4.pdf` — Focused preprint (v4, 11 pages).
 - `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v4.tex` and `paper/fig/` — Complete LaTeX source and figures.
+- `paper/expanded/` — Expanded version (v3, 19 pages): `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf` and its LaTeX source `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.tex`. The Lean statements cover its Sections 1–5, not Sections 6–9.
 - `lean/` — Lean 4 formalization (unchanged from tag `v2.71`). See `lean/README.md` for details and verification instructions.
 - `comparator/` — Independent Lean challenge statements and comparator configuration checking `lean/` (unchanged from tag `v2.71`).
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
@@ -38,8 +39,8 @@ Lean 4 source: https://github.com/david44hello/paper_avkhadiev-wirths-2006-gener
 
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
-- **`v2.81`** — [`timestamps/v2.81/TIMESTAMP_PROOF.md`](timestamps/v2.81/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2.81/SHA256SUMS.txt`](timestamps/v2.81/SHA256SUMS.txt) (92 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 21:07:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980983** (`2026-12-20 21:32:39 UTC`)
-- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 16:15:29 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981196** (`2026-12-22 17:27:13 UTC`)
+- **`v2.81`** — [`timestamps/v2.81/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/blob/main/timestamps/v2.81/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2.81/SHA256SUMS.txt`](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/blob/main/timestamps/v2.81/SHA256SUMS.txt) (92 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 21:07:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980983** (`2026-12-20 21:32:39 UTC`)
+- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/blob/main/timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/blob/main/timestamps/v4/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 16:15:29 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #981196** (`2026-12-22 17:27:13 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
