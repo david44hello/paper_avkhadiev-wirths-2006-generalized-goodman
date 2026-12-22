@@ -39,6 +39,7 @@ Lean 4 source: https://github.com/david44hello/paper_avkhadiev-wirths-2006-gener
 Independent RFC 3161 and OpenTimestamps (Bitcoin blockchain) cryptographic timestamp proofs for each public release:
 
 - **`v2.81`** — [`timestamps/v2.81/TIMESTAMP_PROOF.md`](timestamps/v2.81/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v2.81/SHA256SUMS.txt`](timestamps/v2.81/SHA256SUMS.txt) (92 files: PDF, source archive, lean/, comparator/) | RFC 3161 (DigiCert): `2026-12-20 21:07:19 UTC` (verified) | Bitcoin (OpenTimestamps): **Confirmed in Bitcoin block #980983** (`2026-12-20 21:32:39 UTC`)
+- **`v4`** — [`timestamps/v4/TIMESTAMP_PROOF.md`](timestamps/v4/TIMESTAMP_PROOF.md) | signed manifest [`timestamps/v4/SHA256SUMS.txt`](timestamps/v4/SHA256SUMS.txt) (3 files: PDF, TeX source, source archive) | RFC 3161 (DigiCert): `2026-12-22 16:15:29 UTC` (verified) | Bitcoin (OpenTimestamps): Pending Bitcoin confirmation (submitted `2026-12-22 16:15 UTC`)
 
 Each proof certifies its own signed `timestamps/<version>/SHA256SUMS.txt` manifest (distinct from any repository root `SHA256SUMS` file), listing the exact files covered by that release timestamp.
 
