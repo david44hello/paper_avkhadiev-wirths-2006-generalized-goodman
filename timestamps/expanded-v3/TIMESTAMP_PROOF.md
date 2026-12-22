@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-22 20:49:51 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `049559e0538be2e0accfa1812cea207f188f798b6fe1d130bcd730b65257bbfc`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-22 20:49:50 UTC** (signed by DigiCert, serial `0x47CB4132892B48BCF989109B99DCC2CE`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981229 at 2026-12-22 21:34:03 UTC** (block hash `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `049559e0538be2e0accfa1812cea207f188f798b6fe1d130bcd730b65257bbfc`) at **`2026-12-22 20:49:50 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf.tsr` certifies `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf` (SHA-256 `da68f1da9cc3e031c1489f2afdba8df521af76538a29e48a06b5d7bf3f656925`) at **`2026-12-22 20:49:50 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `049559e0538be2e0accfa1812cea207f188f798b6fe1d130bcd730b65257bbfc`) — **Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf.ots` certifies `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf` (SHA-256 `da68f1da9cc3e031c1489f2afdba8df521af76538a29e48a06b5d7bf3f656925`) — **Pending Bitcoin confirmation — submitted 2026-12-22 20:49 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `049559e0538be2e0accfa1812cea207f188f798b6fe1d130bcd730b65257bbfc`) — **Confirmed in Bitcoin block #981229 at `2026-12-22 21:34:03 UTC`** (block `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`).
+- **OpenTimestamps (`.ots`):** `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf.ots` certifies `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf` (SHA-256 `da68f1da9cc3e031c1489f2afdba8df521af76538a29e48a06b5d7bf3f656925`) — **Confirmed in Bitcoin block #981229 at `2026-12-22 21:34:03 UTC`** (block `000000000000000000013401ed400639473660f8a0b69121b1cd2b0e0f4b7349`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25542663
