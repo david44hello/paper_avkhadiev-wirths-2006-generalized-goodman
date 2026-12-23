@@ -1,0 +1,17 @@
+Copyright (C) Dave Goel 2026--now.
+
+This product includes software of three public libraries, all licensed under the Apache License, Version 2.0 (LICENSE):
+
+- lean/Goodman/External/PaperLib/ (16 files): from PaperLib, by The Formal Papers Authors,
+  https://github.com/google-deepmind/formal-papers, commit bad099820035dac0f20e8ee86ef297a3174c1c3e.
+- lean/Goodman/External/TauCeti/ (13 files): from Tau Ceti, Copyright (c) 2026 The Tau Ceti contributors,
+  https://github.com/TauCetiProject/TauCeti, commit 8da081f38942c3b2b4930ac863f772106d6ef9d8. Each file names its authors at the
+  top.
+- lean/Goodman/PlaneDegree/LogIncrement.lean, Degree.lean and UnivalentArea.lean: the files with the same names in
+  lean/OAI/Analysis/IntegralMeans/ of https://github.com/openai/math, commit 25d68c071b4859f800ddbe07a3d51f37830104d2.
+
+The files in lean/Goodman/External/ keep their original names and folders. They were changed: declarations that are not needed
+here and the comments about them were left out, the imports were changed, and 12 proofs were changed, most of them to adapt
+them from Lean 4.37.0 to Lean 4.35.0. No statement was changed. In the three files in lean/Goodman/PlaneDegree/ only the lines of
+the module system, the imports and the comments at the top were changed. lean/EXTERNAL_FILES.tsv lists every file with its
+source and names the changed proofs.

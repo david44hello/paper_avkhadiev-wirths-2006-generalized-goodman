@@ -1,0 +1,31 @@
+paper_claim	paper_section	lean_declaration	scope_class	scope_notes	comparator
+Conjecture 1 (Avkhadiev and Wirths 2006): |[z^n] f(h(z))| <= A_n(p) for every f in M(p), every Schwarz function h and every n >= 1	Section 1	Goodman.unweighted_goodman	PROVED	No hypothesis. It is Theorem 1 for e = 1.	yes
+Theorem 1, bound: |[z^n] e(z) f(h(z))| <= A_n(p) for every holomorphic e with |e| <= 1 and every n >= 1	Section 1	Goodman.theorem_one_bound	PROVED	No hypothesis. Robertson's inequality, on which the proof rests, is proved in the library.	yes
+Theorem 1, equality for e = 1 and n >= 2: if and only if f = f_p and h is a rotation	Section 1	Goodman.theorem_one_higher_equality	PROVED	No hypothesis. The equality case of Bieberbach's inequality for the second coefficient is proved in the library.	yes
+Theorem 1, equality for e = 1 and n = 1: if and only if h is a rotation	Section 1	Goodman.theorem_one_first_equality	PROVED	No hypothesis.	yes
+Section 1, definitions before Theorems 2 and 3: the conformal radius and the parameter p of a target at a finite point do not depend on the choice of the conformal map that takes 0 to this point, the radius is positive, and 0 < p < 1 if the target contains infinity	Section 1	Goodman.radius_poleParam_wellDefined	PROVED	No hypothesis. That a conformal map exists is the Riemann mapping theorem, which is proved in the library.	yes
+Theorem 2, bound: 0 < p < 1 and |G^(n)(0)|/n! <= R(w_0) A_n(p) for every n >= 1	Section 1	Goodman.theorem_two_bound	PROVED	No hypothesis.	yes
+Theorem 2, equality for n >= 2: if and only if G maps the disk one-to-one onto the target and the complement of the target is a segment on a line through w_0	Section 1	Goodman.theorem_two_equality	PROVED	No hypothesis.	yes
+Theorem 3(a) (Conjecture 1 of Avkhadiev and Wirths 2008): R_s^n |G^(n)(z_0)|/(n! R_t) <= D_n(p, |z_0|) for maps of the disk with G(z_0) finite and n >= 2	Section 1	Goodman.theorem_three_disk	PROVED	No hypothesis.	yes
+Theorem 3(b) (Conjecture 2 of Avkhadiev and Wirths 2008): R_s^n |G^(n)(z_0)|/(n! R_t) <= D_n(p, 1) for maps of a convex domain other than the plane with G(z_0) finite and n >= 2	Section 1	Goodman.theorem_three_convex	PROVED	No hypothesis. The theorem of Marx and Strohhaecker is proved in the library.	yes
+Theorem 3(a), sharpness: for every p in (0,1] and every point of the disk one map attains the bound for all n >= 2	Sections 1 and 5	Goodman.theorem_three_disk_extremal	PROVED	No hypothesis.	yes
+Theorem 3(b), sharpness: for every p in (0,1] one map of a half-plane attains the bound for all n >= 2	Sections 1 and 5	Goodman.theorem_three_convex_extremal	PROVED	No hypothesis.	yes
+Display (1): |a_n| <= A_n(p) for every f in M(p)	Section 1	Goodman.base_coefficient_bound	PROVED	Not compared. Goodman's conjecture of 1956.	no
+Section 1: for n >= 2 equality in (1) holds only for f_p	Section 1	Goodman.base_equality	PROVED	Not compared. 	no
+Display (1): the two expressions for A_n(p), 0 < p < 1	Section 1	Goodman.A_closed	PROVED	Not compared. 	no
+Display (3): the two expressions for D_n(p, r), 0 < p < 1	Section 1	Goodman.D_closed	PROVED	Not compared. 	no
+Section 1, Rogosinski's conjecture: |[z^n] e(z) F(h(z))| <= n for F in S and n >= 1	Section 1	Goodman.rogosinski_weighted	PROVED	Not compared. Also with the bounded factor e.	no
+Lemma 4: transfer of one coefficient to a bounded multiplier	Section 2	Goodman.lemma_four	PROVED	Not compared. 	no
+Lemma 5: the coefficients of z, z^2, ... in Jenkins' slit map q are positive, and R sum k q^k = f_p near 0	Section 2	Goodman.lemma_five	PROVED	Not compared. 	no
+Lemma 6: |[w^k] F E| <= k for F in S, |E| <= 1 and k >= 1	Section 2	Goodman.lemma_six	PROVED	Not compared. 	no
+Proposition 7: the bound for E f with the loss R q_n (1 - |E(0)|)	Section 3	Goodman.proposition_seven	PROVED	Not compared. 	no
+Lemma 8: the coefficients of a centered map with a bounded factor	Section 5	Goodman.lemma_eight	PROVED	Not compared. 	no
+Robertson's inequality for odd univalent functions	Section 2	Goodman.robertson	PROVED	Not compared. The paper cites de Branges (1985). The proof goes through Milin's inequality.	no
+Milin's inequality for the logarithmic coefficients of every function in S	Section 2	Goodman.Planar.milin_inequality	PROVED	Not compared. A theorem of de Branges (1985). The estimate for one step is from the public library PaperLib.	no
+The theorem of de Branges: |a_n| <= n for F in S	Section 1	Goodman.bieberbach_bound_from_robertson	PROVED	Not compared. The paper cites it.	no
+Bieberbach's inequality for the second coefficient of functions in S: |a_2| = 2 only for the rotations of the Koebe function	Section 3	Goodman.bieberbachSecondRigidity	PROVED	Not compared. The paper cites Bieberbach (1916).	no
+The theorem of Marx and Strohhaecker: Re(s(z)/z) > 1/2 for normalized convex maps and 0 < |z| < 1	Section 5	Goodman.marxStrohhacker	PROVED	Not compared. The paper cites Marx (1933) and Strohhaecker (1933).	no
+The Riemann mapping theorem for simply connected plane domains other than the whole plane	Sections 4 and 5	Goodman.planarRiemannMapping	PROVED	Not compared. The paper uses it as known.	no
+Gronwall's area theorem	Section 3	Goodman.PlaneDegree.area_theorem	PROVED	Not compared. Not named in the paper. The equality case of Bieberbach's inequality follows from it.	no
+Section 6: results of the expanded version of the paper	Section 6		NOT FORMALIZED	The discussion reports them (Theorems 12, 16, 17, 19 and 20, Proposition 13 and Corollary 21 of the expanded version).	no
+Section 1: the earlier results on Conjecture 1 and Figure 1	Section 1		NOT FORMALIZED	History. The bounds themselves are cases of Theorem 1.	no
