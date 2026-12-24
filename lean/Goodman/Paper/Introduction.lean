@@ -66,21 +66,21 @@ theorem noninjective_composition_example {p : ℝ} (hp : 0 < p) (hp1 : p < 1) :
   have := hi zero_in_D hhalf rfl
   norm_num at this
 
-theorem unweighted_goodman (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem unweighted_goodman {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {f : ℂ → Sphere} (hf : IsM p f) {h : ℂ → ℂ} (hh : IsSchwarz h) {n : ℕ} (hn : 1 ≤ n) :
     ‖coeff n (fun z => finitePart (f (h z)))‖ ≤ A p n := by
-  simpa using theorem_one_bound H1 p hp hp1 f hf h hh (fun _ => 1)
+  simpa using theorem_one_bound p hp hp1 f hf h hh (fun _ => 1)
     ⟨fun _ _ => analyticAt_const,by simp⟩ n hn
 
-theorem base_equality (H1 : Robertson) (H2 : BieberbachSecondRigidity)
+theorem base_equality
     {p : ℝ} (hp : 0 < p) (hp1 : p < 1) {f : ℂ → Sphere} (hf : IsM p f)
     {n : ℕ} (hn : 2 ≤ n) : ‖coeff n (finitePart ∘ f)‖ = A p n ↔ EqOn f (extremal p) disk := by
   have hi : IsRotation id := ⟨1,by simp,fun _ _ => by simp⟩
-  simpa [Function.comp_def,hi] using theorem_one_higher_equality H1 H2 p hp hp1 f hf id id_schwarz n hn
+  simpa [Function.comp_def,hi] using theorem_one_higher_equality p hp hp1 f hf id id_schwarz n hn
 
-theorem rogosinski_weighted (H1 : Robertson) {F h e : ℂ → ℂ} (hF : IsS F)
+theorem rogosinski_weighted {F h e : ℂ → ℂ} (hF : IsS F)
     (hh : IsSchwarz h) (he : IsWeight e) {n : ℕ} (hn : 1 ≤ n) :
     ‖coeff n (fun z => e z * F (h z))‖ ≤ (n : ℝ) :=
-  planar_weighted_comp transfer (product_of_robertson H1) hF hh he hn
+  planar_weighted_comp transfer (product_of_robertson robertson) hF hh he hn
 
 end Goodman

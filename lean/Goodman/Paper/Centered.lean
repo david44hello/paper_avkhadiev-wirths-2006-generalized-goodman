@@ -11,7 +11,7 @@ noncomputable section
 open Set
 namespace Goodman
 
-theorem lemma_eight (H1 : Robertson) (H4 : PlanarRiemannMapping) :
+theorem lemma_eight :
   ∀ (Ω : Set ℂ) (U : Set Sphere) (x w : ℂ),
     IsSource Ω → x ∈ Ω → IsTarget U →
     ∀ G : ℂ → Sphere, SphereHolomorphicOn G Ω → MapsTo G Ω U → G x = (w : Sphere) →
@@ -19,7 +19,7 @@ theorem lemma_eight (H1 : Robertson) (H4 : PlanarRiemannMapping) :
     ∀ E : ℂ → ℂ, IsWeight E → ∀ k : ℕ, 1 ≤ k →
       ‖coeff k (fun z => E z * ((finitePart (G (φ z)) - w) / (radius U w : ℂ)))‖ ≤
         A (poleParam U w) k :=
-  centeredClaim (theorem_one_bound H1) transfer (product_of_robertson H1)
-    (riemannMapping_of_planarRiemannMapping H4)
+  centeredClaim (theorem_one_bound) transfer (product_of_robertson robertson)
+    (riemannMapping_of_planarRiemannMapping planarRiemannMapping)
 
 end Goodman

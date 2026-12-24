@@ -1,93 +1,205 @@
-"""Check the axioms of the targets and expose their full elaborated types."""
-from pathlib import Path
+#!/usr/bin/env python3
+# Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+"""Check the kernel dependencies of declarations in CLAIM_MAP.tsv."""
+
 import argparse
 import csv
 import json
+import os
+from pathlib import Path
 import re
 import subprocess
-import tempfile
+import sys
 
 
 ROOT = Path(__file__).resolve().parents[1]
-STANDARD = {"propext", "Classical.choice", "Quot.sound"}
-AXIOMS = re.compile(r"^'([^']+)' (?:depends on axioms:\s*\[([^\]]*)\]|does not depend on any axioms)", re.M)
-INPUTS = re.compile(r"CHECK_INPUTS\|([^|\n]+)\|([^|\n]*)\|END")
-LABELS = {"Robertson": "H1", "BieberbachSecondRigidity": "H2", "MarxStrohhacker": "H3", "PlanarRiemannMapping": "H4"}
+PERMITTED = {"propext", "Classical.choice", "Quot.sound"}
+FORBIDDEN = re.compile(
+    r"\b(?:sorry|admit|sorryAx|axiom|native_decide|unsafe|extern|implemented_by|csimp|"
+    r"debug\.skipKernelTC|Lean\.ofReduceBool|Lean\.trustCompiler)\b|\bdecide\s+\+native\b"
+)
+CHALLENGE = "RegistryChallenge.lean"
+OPEN_GOAL = re.compile(r"^  sorry$", re.MULTILINE)
+IDENT = r"[^\W\d][\w']*"
+NAME = re.compile(rf"{IDENT}(?:\.{IDENT})*")
+REPORT = re.compile(
+    rf"^'({NAME.pattern})' (?:does not depend on any axioms|depends on axioms:\s*\[([^\]]*)\])[ \t]*$",
+    re.MULTILINE,
+)
+
+
+def fail_walk(error):
+    raise error
+
+
+def without_open_goals(source, expected):
+    """Remove the open goals of the challenge. There must be exactly one for each compared theorem."""
+    found = len(OPEN_GOAL.findall(source))
+    if found != expected:
+        raise ValueError(f"{CHALLENGE}: expected {expected} open goals, found {found}")
+    return OPEN_GOAL.sub("", source)
+
+
+def scan_sources():
+    """Scan local Lean files, including comments, strings and hidden files."""
+    violations = []
+    for folder, dirs, files in os.walk(ROOT, onerror=fail_walk):
+        dirs[:] = sorted(d for d in dirs if d not in {".git", ".lake"})
+        for filename in sorted(files):
+            if not filename.endswith(".lean"):
+                continue
+            path = Path(folder) / filename
+            rel = path.relative_to(ROOT).as_posix()
+            source = path.read_text(encoding="utf-8")
+            if rel == CHALLENGE:
+                names = json.loads((ROOT / "comparator.json").read_text(encoding="utf-8"))["theorem_names"]
+                source = without_open_goals(source, len(names))
+            for match in FORBIDDEN.finditer(source):
+                line = source.count("\n", 0, match.start()) + 1
+                violations.append(f"{rel}:{line}: {match.group()}")
+    if violations:
+        raise ValueError("Forbidden Lean source constructs:\n" + "\n".join(violations))
 
 
 def read_claims():
-    with (ROOT / "CLAIM_MAP.tsv").open() as source:
-        return list(csv.DictReader(source, delimiter="\t"))
+    locations = {}
+    mapped = unmapped = 0
+    with (ROOT / "CLAIM_MAP.tsv").open(encoding="utf-8-sig", newline="") as stream:
+        rows = csv.reader(stream, delimiter="\t", strict=True)
+        header = next(rows, [])
+        if header.count("lean_declaration") != 1:
+            raise ValueError("CLAIM_MAP.tsv must have exactly one lean_declaration column")
+        column = header.index("lean_declaration")
+        for row in rows:
+            if not row:
+                continue
+            if len(row) != len(header):
+                raise ValueError(f"CLAIM_MAP.tsv:{rows.line_num}: expected {len(header)} fields")
+            cell = row[column].strip()
+            if not cell:
+                unmapped += 1
+                continue
+            for item in cell.split(";"):
+                name = item.strip()
+                if not NAME.fullmatch(name):
+                    raise ValueError(f"CLAIM_MAP.tsv:{rows.line_num}: invalid declaration {name!r}")
+                locations.setdefault(name, set()).add(rows.line_num)
+            mapped += 1
+    if not locations:
+        raise ValueError("CLAIM_MAP.tsv contains no mapped declarations")
+    return locations, mapped, unmapped
 
 
-def check_axioms(names):
-    probe = ["import Goodman", "import Lean", "set_option pp.universes false",
-             (ROOT / "scripts/audit_inputs.lean.inc").read_text()]
-    for name in names:
-        probe.extend([f"#check {name}", f"#print axioms {name}", f"run_cmd GoodmanAudit.report ``{name}"])
-    with tempfile.TemporaryDirectory() as scratch:
-        source = Path(scratch) / "ClaimTypes.lean"
-        source.write_text("\n".join(probe) + "\n")
-        result = subprocess.run(["lake", "env", "lean", "-j1", str(source)], cwd=ROOT,
-                                check=True, stdout=subprocess.PIPE, text=True)
-    print(result.stdout, end="")
-    entries = AXIOMS.findall(result.stdout)
-    if [name for name, _ in entries] != names:
-        raise ValueError("Lean did not report exactly the requested declarations in order")
-    axioms = {name: sorted(s.strip() for s in items.split(",") if s.strip()) for name, items in entries}
-    for name, deps in axioms.items():
-        if set(deps) - STANDARD:
-            raise ValueError(f"{name} uses additional axioms: {deps}")
-    checked = INPUTS.findall(result.stdout)
-    if [name for name, _ in checked] != names:
-        raise ValueError("Lean did not report the certificate inputs for every declaration")
-    inputs = {name: sorted(v.removeprefix("Goodman.") for v in values.split(",") if v)
-              for name, values in checked}
-    return axioms, inputs
+def library_modules():
+    sources = sorted((ROOT / "Goodman").rglob("*.lean"))
+    if not sources or not (ROOT / "Goodman.lean").is_file():
+        raise ValueError("Missing Goodman library sources")
+    modules = ["Goodman"]
+    for path in sources:
+        module = ".".join(path.relative_to(ROOT).with_suffix("").parts)
+        if not NAME.fullmatch(module):
+            raise ValueError(f"Invalid module name for {path.relative_to(ROOT)}")
+        modules.append(module)
+    return modules
 
 
-def report(claims):
-    lines = ["# Paper claim audit", "", "The anchors and line numbers refer to the frozen short paper v2.70, TeX MD5 `17b73538f52c9716aa679f0e624af6ed`. The claim map quotes the printed passages.",
-             "", "| Place | Source anchor | Lines | Claim | Status | Lean declarations |", "|---|---|---|---|---|---|"]
-    for row in claims:
-        targets = ", ".join(f"`{name}`" for name in row["declarations"].split())
-        lines.append(f"| {row['place']} | {row['anchor']} | {row['lines']} | {row['claim']} | {row['status']} | {targets} |")
+def probe(names):
+    modules = library_modules()
+    targets = ["+" + module for module in modules]
+    subprocess.run(["lake", "--no-cache", "build", *targets], cwd=ROOT, stdout=sys.stderr, check=True)
+    query = "".join(f"import {module}\n" for module in modules)
+    query += "".join(f"#print axioms {name}\n" for name in names)
+    run = subprocess.run(["lake", "env", "lean", "--stdin"], cwd=ROOT,
+                         input=query, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                         encoding="utf-8")
+    if run.returncode:
+        sys.stderr.write(run.stdout)
+        run.check_returncode()
+    return parse_reports(names, run.stdout)
+
+
+def parse_reports(names, output):
+    reports = {}
+    for match in REPORT.finditer(output):
+        name, listing = match.groups()
+        if name in reports:
+            raise ValueError(f"Duplicate axiom report for {name}")
+        axioms = {a.strip() for a in listing.split(",")} if listing else set()
+        extra = axioms - PERMITTED
+        if extra:
+            raise ValueError(f"{name} has unapproved dependencies: {', '.join(sorted(extra))}")
+        reports[name] = sorted(axioms)
+    expected = set(names)
+    if reports.keys() != expected:
+        raise ValueError(f"Axiom reports differ from CLAIM_MAP.tsv: missing {sorted(expected - reports.keys())}, "
+                         f"unexpected {sorted(reports.keys() - expected)}")
+    return reports
+
+
+def markdown(reports, locations, mapped, unmapped):
+    lines = ["# Kernel axiom audit", "",
+             f"Lean reported dependencies for {len(reports)} distinct declarations in "
+             f"{mapped} mapped rows of CLAIM_MAP.tsv. Rows without a declaration: {unmapped}.", "",
+             "The permitted kernel axioms are `propext`, `Classical.choice` and `Quot.sound`. "
+             "CLAIM_MAP.tsv describes the scope of each statement.", "",
+             "| Lean declaration | CLAIM_MAP.tsv lines | Kernel axioms |", "| --- | --- | --- |"]
+    for name, axioms in sorted(reports.items()):
+        uses = ", ".join(f"`{a}`" for a in axioms) or "None"
+        references = ", ".join(str(n) for n in sorted(locations[name]))
+        lines.append(f"| `{name}` | {references} | {uses} |")
     return "\n".join(lines) + "\n"
+
+
+def self_test():
+    names = ["Goodman.demo"]
+    probe_text = "'Goodman.demo' depends on axioms: [propext,\n Quot.sound]"
+    if parse_reports(names, probe_text) != {names[0]: ["Quot.sound", "propext"]}:
+        raise ValueError("Wrapped axiom report failed")
+    for broken in ("", probe_text.replace("propext", "sorryAx"), probe_text + "\n" + probe_text):
+        try:
+            parse_reports(names, broken)
+        except ValueError:
+            continue
+        raise ValueError("Accepted an invalid report")
+    goal = "theorem demo : True := by\n  sorry\n"
+    if FORBIDDEN.search(without_open_goals(goal, 1)) or not FORBIDDEN.search(without_open_goals(goal + "-- axiom", 1)):
+        raise ValueError("Challenge scan failed")
+    try:
+        without_open_goals(goal + goal, 1)
+    except ValueError:
+        pass
+    else:
+        raise ValueError("Accepted an extra open goal")
+    print("PASS Axiom report and challenge scan controls.")
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--write", action="store_true", help="write the checked audit files")
-    options = parser.parse_args()
-    claims = read_claims()
-    if not claims or len({row["place"] for row in claims}) != len(claims):
-        raise ValueError("The paper map must have a distinct place for each row")
-    # These four auxiliary results remain in the comparator even though the
-    # focused paper no longer states the strict open-disk-factor bounds.
-    auxiliary = {"Goodman.dilation_modulus", "Goodman.dilation_sharp_limit",
-                 "Goodman.schwarz_of_disk_factor", "Goodman.strict_of_disk_factor"}
-    names = sorted(auxiliary | {name for row in claims for name in row["declarations"].split()})
-    if not names:
-        raise ValueError("Empty Lean target list")
-    axioms, inputs = check_axioms(names)
-    for row in claims:
-        if row["status"].startswith("PROVED") != bool(row["declarations"].strip()):
-            raise ValueError(f"Inconsistent target list for {row['place']}")
-        actual = {LABELS.get(code, code) for name in row["declarations"].split() for code in inputs[name]}
-        expected = {s.strip() for s in row["status"].removeprefix("PROVED GIVEN ").split(",")} \
-            if row["status"].startswith("PROVED GIVEN ") else set()
-        if actual != expected:
-            raise ValueError(f"{row['place']}: certificate inputs {actual} differ from {expected}")
-    products = {"CLAIMS.json": json.dumps({"paper": claims, "axioms": axioms, "inputs": inputs}, indent=2,
-                                          ensure_ascii=False) + "\n", "AUDIT.md": report(claims)}
-    for filename, content in products.items():
-        path = ROOT / filename
-        if options.write:
-            path.write_text(content)
-        elif path.read_text() != content:
-            raise ValueError(f"{filename} differs from the checked result")
-    print(f"Checked {len(names)} Lean declarations against the three permitted standard axioms.")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--scan", action="store_true", help="check sources and claim-map format before building")
+    modes.add_argument("--markdown", action="store_true", help="print the verified audit as Markdown")
+    modes.add_argument("--test", action="store_true", help="check the report parser and the scan of the challenge")
+    args = parser.parse_args()
+    if args.test:
+        self_test()
+        return
+    locations, mapped, unmapped = read_claims()
+    if args.scan:
+        scan_sources()
+        print("PASS Source scan and claim-map format.")
+        return
+    report = markdown(probe(sorted(locations)), locations, mapped, unmapped)
+    if args.markdown:
+        sys.stdout.write(report)
+        return
+    if (ROOT / "AUDIT.md").read_bytes() != report.encode("utf-8"):
+        raise ValueError("AUDIT.md differs from Lean's reports. Inspect python3 scripts/audit.py --markdown")
+    print(f"Audited {len(locations)} distinct declarations across {mapped} mapped rows ({unmapped} unmapped).")
+    print("PASS AUDIT.md matches the permitted axiom reports.")
 
 
 if __name__ == "__main__":
-    main()
+    try:
+        main()
+    except (OSError, ValueError, csv.Error, subprocess.CalledProcessError) as error:
+        sys.exit(f"Audit failed: {error}")

@@ -12,7 +12,7 @@ namespace Goodman
 
 /-- The bound on the multiplier in slit coordinates and the exact function and coefficient
 identities hold on the full domains of the inverse charts. -/
-theorem weighted_slit_pullback (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem weighted_slit_pullback {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {q : ℂ → ℂ} (hq : IsSlitMap p q) {f : ℂ → Sphere} (hf : IsM p f)
     {E : ℂ → ℂ} (hE : IsWeight E) :
     ∃ χ F : ℂ → ℂ, Bihol disk (slitDisk p) χ ∧ IsS F ∧ IsWeight (E ∘ χ) ∧
@@ -24,7 +24,7 @@ theorem weighted_slit_pullback (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p 
   have hW : IsWeight (E ∘ χ) :=
     ⟨hE.1.comp hχ.1 (fun w hw => (hm hw).1), fun w hw => hE.2 _ (hm hw).1⟩
   have h0 : (0 : ℂ) ∈ disk := mem_ball_self zero_lt_one
-  refine ⟨χ,F,hχ,hF,hW,hForm,?_,?_,lemma_six H1 F hF _ hW⟩
+  refine ⟨χ,F,hχ,hF,hW,hForm,?_,?_,lemma_six F hF _ hW⟩
   · intro z hz
     rw [hl hz,he z hz]
     ring
@@ -33,7 +33,7 @@ theorem weighted_slit_pullback (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p 
 
 /-- At equality, the normalized map in slit coordinates is the Koebe function on the disk.
 The identities giving the original meromorphic map then hold on the entire slit disk. -/
-theorem full_slit_restoration (H1 : Robertson) (H2 : BieberbachSecondRigidity)
+theorem full_slit_restoration
     {p : ℝ} (hp : 0 < p) (hp1 : p < 1) {q : ℂ → ℂ} (hq : IsSlitMap p q)
     {f : ℂ → Sphere} (hf : IsM p f) {n : ℕ} (hn : 2 ≤ n)
     (heq : ‖coeff n (finitePart ∘ f)‖ = A p n) :
@@ -44,9 +44,9 @@ theorem full_slit_restoration (H1 : Robertson) (H2 : BieberbachSecondRigidity)
   have near : finitePart ∘ f =ᶠ[𝓝 (0:ℂ)] fun z => (slitR p : ℂ)*F (q z) := by
     filter_upwards [slitDisk_mem_nhds_zero hp hp1] with z hz using he z hz
   have hcoeff := (coeff_congr_of_eventuallyEq near n)
-  have hk := koebe_of_second_eq_two hF H2 (slit_second_at_equality hp hp1 hq hF
-    (product_of_robertson H1) hn ((congrArg norm hcoeff).symm.trans heq))
-  have hext := base_rigidity hp hp1 hf slit_proved (product_of_robertson H1) H2 hn heq
+  have hk := koebe_of_second_eq_two hF bieberbachSecondRigidity (slit_second_at_equality hp hp1 hq hF
+    (product_of_robertson robertson) hn ((congrArg norm hcoeff).symm.trans heq))
+  have hext := base_rigidity hp hp1 hf slit_proved (product_of_robertson robertson) bieberbachSecondRigidity hn heq
   exact ⟨F,hF,hk,fun z hz => ⟨he z hz,(he z hz).symm.trans (congrArg finitePart (hext hz.1))⟩⟩
 
 end Goodman

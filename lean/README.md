@@ -1,25 +1,20 @@
-# The generalized Goodman conjecture
+# Lean 4 formalization: the Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
 
-The paper’s link is on the [front page of this repository](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman).
+This folder proves Conjecture 1 and Theorems 1, 2 and 3 of the paper, and the other numbered results: Lemmas 4, 5, 6 and 8 and Proposition 7.
 
-The weighted coefficient bound uses Robertson’s inequality for odd univalent functions. De Branges proved the remaining cases of Milin’s conjecture after Grinšpan’s first three. The Lebedev–Milin inequality gives Robertson’s bound. Equality in degrees two and higher also uses Bieberbach’s equality case for the second coefficient of a normalized univalent function. [De Branges (1985), pp. 137–138](https://doi.org/10.1007/BF02392821) · [Bieberbach (1916), p. 945](https://archive.org/download/sitzungsberichte1916deut/sitzungsberichte1916deut.pdf#page=195) · Beliaev (2019), Theorem 3.3, pp. 86–87, DOI `10.1142/9781786346148_0003`. [Crossref chapter record](https://api.crossref.org/works/10.1142/9781786346148_0003)
+- **Hypotheses:** none. The theorems of others that the paper uses are proved here, too: Robertson's inequality (de Branges 1985), the equality case of Bieberbach's inequality for the second coefficient, the theorem of Marx and Strohhäcker, and the planar Riemann mapping theorem. `Goodman/Planar/Inputs.lean` lists them.
+- **Files from other libraries:** the folder `Goodman/External/` and three files in `Goodman/PlaneDegree/`. [EXTERNAL_FILES.tsv](EXTERNAL_FILES.tsv) lists each file with its source, and `../NOTICE` has the licenses.
 
-The geometric estimates use the **planar** Riemann mapping theorem (Rudin, Theorem 14.8). The convex-source upper bound additionally uses the Marx–Strohhäcker inequality Re(s(z)/z) > 1/2 for a normalized convex map at nonzero z. The transfer lemma, slit map and explicit sharpness examples use only Lean’s standard axioms. W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, §10.38 and Theorem 14.8, p. 283. [Marx, p. 62(d)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0107/LOG_0006.pdf#page=24) · [Strohhäcker, Satz II](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0037/LOG_0039.pdf#page=9)
+All proofs use only Lean's three standard axioms. The one file with open proofs is `RegistryChallenge.lean`. It states the eleven compared theorems for an independent check with `lake comparator`. Start with [WHAT_TO_READ.md](WHAT_TO_READ.md). The scope of each statement is in `CLAIM_MAP.tsv` and [AUDIT_NOTES.md](AUDIT_NOTES.md).
 
-The [reading guide](WHAT_TO_READ.md) gives the exact assumptions and points to each proof.
+## How to check it
 
-## How to verify
+Install Lean 4 with `elan` and run, in this folder:
 
-Install Git, Python 3 and elan. Run the following command from the `lean/` directory.
-
-```sh
+```bash
 ./scripts/check.sh
 ```
 
-The command verifies the two generated audit files and reports the axioms and named hypotheses for each listed theorem. Its last line is
+The script scans the sources, builds the library and `RegistrySolution`, and compares the axiom reports of the declarations in `CLAIM_MAP.tsv` with `AUDIT.md`. It does not build `RegistryChallenge`. The comparator checks that file separately.
 
-```text
-Checked 214 Lean declarations against the three permitted standard axioms.
-```
-
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

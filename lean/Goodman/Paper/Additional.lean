@@ -40,17 +40,17 @@ theorem disk_origin_hyperbolic_distance {z : ℂ} (hz : z ∈ disk) :
     center := rfl }
   exact c.hypDistanceFrom_eq ⟨z,hz,rfl⟩
 
-theorem slit_second_from_robertson (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem slit_second_from_robertson {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {q : ℂ → ℂ} (hq : IsSlitMap p q) {F : ℂ → ℂ} (hF : IsS F)
     {n : ℕ} (hn : 2 ≤ n) (he : ‖coeff n (fun z => (slitR p : ℂ)*F (q z))‖ = A p n) :
-    coeff 2 F = 2 := slit_second_at_equality hp hp1 hq hF (product_of_robertson H1) hn he
+    coeff 2 F = 2 := slit_second_at_equality hp hp1 hq hF (product_of_robertson robertson) hn he
 
-theorem composite_slit_deficit (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem composite_slit_deficit {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {q : ℂ → ℂ} (hq : IsSlitMap p q) {f : ℂ → Sphere} (hf : IsM p f)
     {h e : ℂ → ℂ} (hh : IsSchwarz h) (he : IsWeight e) {n : ℕ} (hn : 1 ≤ n) :
     ‖coeff n (fun z => e z * finitePart (f (h z)))‖ ≤
       A p n - slitR p * (coeff n q).re * (1 - ‖e 0 * (deriv h 0)^n‖) :=
-  MainReduction.weighted_deficit transfer (proposition_seven H1) hp hp1 hq hf hh he hn
+  MainReduction.weighted_deficit transfer (proposition_seven) hp hp1 hq hf hh he hn
 
 theorem strict_inversion_disk {u : ℂ} (hu : 1 / 2 < u.re) : ‖1/u-1‖ < 1 := by
   have hn : u ≠ 0 := by rintro rfl; norm_num at hu
@@ -67,15 +67,15 @@ theorem convex_binomial_expansion (n : ℕ) (v : ℂ → ℂ) (z : ℂ) :
   intro j _
   simp [mul_pow,mul_comm,mul_assoc,mul_left_comm]
 
-theorem equality_forces_unit_derivative (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem equality_forces_unit_derivative {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {f : ℂ → Sphere} (hf : IsM p f) {h : ℂ → ℂ} (hh : IsSchwarz h) {n : ℕ} (hn : 1 ≤ n)
     (heq : ‖coeff n (fun z => finitePart (f (h z)))‖ = A p n) : ‖deriv h 0‖ = 1 :=
-  MainReduction.derivative_norm_one_of_equality transfer slit_proved (proposition_seven H1) hp hp1 hf hh hn heq
+  MainReduction.derivative_norm_one_of_equality transfer slit_proved (proposition_seven) hp hp1 hf hh hn heq
 
-theorem centered_disk_bound (H1 : Robertson) {U : Set Sphere} {w : ℂ} (c : CenteredChart U w)
+theorem centered_disk_bound {U : Set Sphere} {w : ℂ} (c : CenteredChart U w)
     {G : ℂ → Sphere} (hG : SphereHolomorphicOn G disk) (hm : MapsTo G disk U) (hw : G 0 = (w : Sphere))
     {E : ℂ → ℂ} (hE : IsWeight E) {k : ℕ} (hk : 1 ≤ k) :
     ‖coeff k (fun z => E z * ((finitePart (G z) - w) / (radius U w : ℂ)))‖ ≤ A (poleParam U w) k :=
-  centered_disk_of_chart (theorem_one_bound H1) transfer (product_of_robertson H1) c hG hm hw hE hk
+  centered_disk_of_chart (theorem_one_bound) transfer (product_of_robertson robertson) c hG hm hw hE hk
 
 end Goodman

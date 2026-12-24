@@ -8,6 +8,7 @@ public import Goodman.HardyBoundary
 public import Goodman.JoukowskiDetails
 public import Goodman.Paper.Additional
 public import Goodman.Paper.Geometry
+public import Goodman.Paper.WellDefined
 public import Goodman.PoissonMajorant
 public import Goodman.ProductDetails
 public import Goodman.SlitDetails

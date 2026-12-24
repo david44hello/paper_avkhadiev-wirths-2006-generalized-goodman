@@ -8,8 +8,6 @@
 **Preprint (Zenodo, v2.81):** [https://doi.org/10.5281/zenodo.25463005](https://doi.org/10.5281/zenodo.25463005)  
 **Preprint (Zenodo, v2.80):** [https://doi.org/10.5281/zenodo.24574005](https://doi.org/10.5281/zenodo.24574005) · **v2.70:** [https://doi.org/10.5281/zenodo.24570831](https://doi.org/10.5281/zenodo.24570831)  
 **Expanded version (with further results), v3:** [https://hexagonmath.org/2611.01146](https://hexagonmath.org/2611.01146) · [https://mathpreprints.org/WSZHC.DHFMQ](https://mathpreprints.org/WSZHC.DHFMQ) · [https://doi.org/10.5281/zenodo.25542663](https://doi.org/10.5281/zenodo.25542663)  
-**Lean 4 Formalization (tag `v2.71`):** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean)  
-**Palomar Registration (8 selected statements on tag `v2.71`):** [https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1)  
 **Cryptographic Timestamps:** [https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps](https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/timestamps)
 
 ## Summary
@@ -18,21 +16,26 @@ Let f be meromorphic and one-to-one in the unit disk, with a simple pole at a po
 
 ## Lean 4 Verification
 
-Lean 4 source: https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean (checked with `lake comparator` using `nanoda` 0.4.32; Palomar entry `PALOMAR-2026-11-29-000143` v1 at https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=1 registers 8 selected statements, for Theorems 1 and 3 only, on tag https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/v2.71/lean ). 187 of 214 checked statements are proved unconditionally (including Lemmas 4 and 5 and the sharpness in Theorem 3), and 27 (including Theorem 1, Theorem 2, the bounds in Theorem 3, Lemma 6, Proposition 7, and Lemma 8) are proved from five cited results (Robertson's inequality from de Branges (1985), the equality case of Bieberbach's second-coefficient bound from Bieberbach (1916) and Beliaev (2019, Theorem 3.3), the Marx–Strohhäcker theorem from Marx (1933) and Strohhäcker (1933), the planar Riemann mapping theorem from Rudin (1987, Theorem 14.8), and, for one statement in the outline of the proof, the coefficient bound of de Branges (1985)) passed as theorem inputs (not formalized in Lean, and not custom Lean axioms). Of these 27 statements, one takes the coefficient bounds in Lemma 8 as its input.
+Lean 4 source: https://github.com/david44hello/paper_avkhadiev-wirths-2006-generalized-goodman/tree/main/lean (the main theorems are checked with lake comparator using nanoda 0.4.32). All 11 checked statements (Conjecture 1, Theorems 1, 2 and 3 with the equality cases and the sharpness, and that the conformal radius and the number p are well defined) are proved in Lean, with no step of this paper and no result of the literature assumed. Lemmas 4, 5, 6 and 8 and Proposition 7 are proved in Lean as well, and so are the four classical theorems that the proof uses: Robertson's inequality from de Branges (1985), the equality case of Bieberbach's second-coefficient bound, the Marx–Strohhäcker theorem and the planar Riemann mapping theorem. The estimate for one step in the proof of Milin's inequality, which gives Robertson's, and the Lebedev–Milin inequality are from the public library PaperLib. Not formalized, besides smaller remarks: the earlier results reported in Section 1, Figure 1, and the further results mentioned in Section 6.
+
+Theorem numbers as in version 4 of the paper.
+
+Palomar entry: https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=2
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_avkhadiev-wirths-2006-generalized-goodman/
 
 ## Contents
 
 - `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v4.pdf` — Focused preprint (v4, 11 pages).
 - `paper/Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_v4.tex` and `paper/fig/` — Complete LaTeX source and figures.
 - `paper/expanded/` — Expanded version (v3, 19 pages): `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.pdf` and its LaTeX source `Goel_Avkhadiev_Wirths_2006_generalized_Goodman_conjecture_is_true_and_other_miscellanea_v3.tex`. The Lean statements cover its Sections 1–5, not Sections 6–9.
-- `lean/` — Lean 4 formalization (unchanged from tag `v2.71`). See `lean/README.md` for details and verification instructions.
-- `comparator/` — Independent Lean challenge statements and comparator configuration checking `lean/` (unchanged from tag `v2.71`).
+- `lean/` — Lean 4 formalization. See `lean/README.md` for details and verification instructions.
 - `SHA256SUMS` — SHA-256 checksums of all release files on this commit.
 
 ## Rights
 
 - **Manuscript (`paper/`):** Copyright (C) Dave Goel 2026. All rights reserved.
-- **Lean 4 formalization and comparator code (`lean/`, `comparator/`):** Copyright (C) Dave Goel 2026. Licensed under the Apache License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
+- **Lean 4 formalization (`lean/`):** Copyright (C) Dave Goel 2026, and for the files of other public libraries in `lean/` their authors. Licensed under the Apache License 2.0; see [`LICENSE`](LICENSE) and [`NOTICE`](NOTICE).
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

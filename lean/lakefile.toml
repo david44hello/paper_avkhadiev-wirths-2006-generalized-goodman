@@ -1,6 +1,6 @@
 name = "GoodmanLean"
 version = "0.1.0"
-defaultTargets = ["Goodman"]
+defaultTargets = ["Goodman", "RegistrySolution"]
 
 [[require]]
 name = "mathlib"

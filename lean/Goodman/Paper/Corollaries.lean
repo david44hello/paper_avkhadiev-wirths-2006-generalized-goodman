@@ -26,18 +26,18 @@ theorem schwarz_of_disk_factor {ω : ℂ → ℂ} (hω : AnalyticOnNhd ℂ ω di
 
 /-- In the version of subordination with a factor taking values in the open disk, equality
 is impossible, while dilations of the extremal approach the bound. -/
-theorem strict_of_disk_factor (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem strict_of_disk_factor {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {f : ℂ → Sphere} (hf : IsM p f) {ω : ℂ → ℂ} (hω : AnalyticOnNhd ℂ ω disk)
     (hm : MapsTo ω disk disk) {n : ℕ} (hn : 1 ≤ n) :
     ‖coeff n (fun z => finitePart (f (z * ω z)))‖ < A p n := by
   obtain ⟨hs,hd⟩ := schwarz_of_disk_factor hω hm
-  have hu := theorem_one_bound H1 p hp hp1 f hf _ hs (fun _ => 1)
+  have hu := theorem_one_bound p hp hp1 f hf _ hs (fun _ => 1)
     ⟨fun _ _ => analyticAt_const, by simp⟩ n hn
   simp only [one_mul] at hu
   refine lt_of_le_of_ne hu ?_
   intro heq
   exact hd.ne (MainReduction.derivative_norm_one_of_equality transfer slit_proved
-    (proposition_seven H1) hp hp1 hf hs hn heq)
+    (proposition_seven) hp hp1 hf hs hn heq)
 
 /-- Dilations give the exact coefficient up to the factor rⁿ, hence the same supremum. -/
 theorem dilation_modulus {p : ℝ} (hp : 0 < p) {n : ℕ} (hn : 1 ≤ n)
@@ -56,8 +56,9 @@ theorem dilation_sharp_limit {p : ℝ} (hp : 0 < p) {n : ℕ} (hn : 1 ≤ n) :
   filter_upwards [Ioo_mem_nhdsLT (show (0 : ℝ) < 1 by norm_num)] with r hr
   exact (dilation_modulus hp hn hr.1.le).symm
 
-theorem bieberbach_bound_from_robertson (H1 : Robertson) {F : ℂ → ℂ} (hF : IsS F)
+/-- The theorem of de Branges: the `n`th coefficient of a schlicht function is at most `n`. -/
+theorem bieberbach_bound_from_robertson {F : ℂ → ℂ} (hF : IsS F)
     {n : ℕ} (hn : 1 ≤ n) : ‖coeff n F‖ ≤ (n : ℝ) := by
-  simpa using lemma_six H1 F hF (fun _ => 1) ⟨fun _ _ => analyticAt_const, by simp⟩ n hn
+  simpa using lemma_six F hF (fun _ => 1) ⟨fun _ _ => analyticAt_const, by simp⟩ n hn
 
 end Goodman

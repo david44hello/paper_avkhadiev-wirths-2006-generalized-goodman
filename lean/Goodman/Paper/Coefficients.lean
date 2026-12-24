@@ -1,6 +1,7 @@
 -- Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
 module
 
+public import Goodman.Planar.Inputs
 public import Goodman.Transfer
 public import Goodman.Product
 public import Goodman.Deficit
@@ -14,18 +15,18 @@ open Set Filter
 open scoped Topology
 namespace Goodman
 
-theorem theorem_one_bound (H1 : Robertson) :
+theorem theorem_one_bound :
   ∀ (p : ℝ), 0 < p → p < 1 → ∀ (f : ℂ → Sphere), IsM p f →
     ∀ h : ℂ → ℂ, IsSchwarz h → ∀ e : ℂ → ℂ, IsWeight e →
     ∀ n : ℕ, 1 ≤ n → ‖coeff n (fun z => e z * finitePart (f (h z)))‖ ≤ A p n :=
-  MainReduction.weighted_of_transfer_slit_deficit transfer slit_proved (deficit_of_product (product_of_robertson H1))
+  MainReduction.weighted_of_transfer_slit_deficit transfer slit_proved (deficit_of_product (product_of_robertson robertson))
 
-theorem theorem_one_higher_equality (H1 : Robertson) (H2 : BieberbachSecondRigidity) :
+theorem theorem_one_higher_equality :
   ∀ (p : ℝ), 0 < p → p < 1 → ∀ (f : ℂ → Sphere), IsM p f →
     ∀ h : ℂ → ℂ, IsSchwarz h → ∀ n : ℕ, 2 ≤ n →
     (‖coeff n (fun z => finitePart (f (h z)))‖ = A p n ↔
       EqOn f (extremal p) disk ∧ IsRotation h) :=
-  higher_equality_of_inputs transfer slit_proved (product_of_robertson H1) (deficit_of_product (product_of_robertson H1)) H2
+  higher_equality_of_inputs transfer slit_proved (product_of_robertson robertson) (deficit_of_product (product_of_robertson robertson)) bieberbachSecondRigidity
 
 theorem theorem_one_first_equality :
   ∀ (p : ℝ), 0 < p → p < 1 → ∀ (f : ℂ → Sphere), IsM p f →
@@ -47,24 +48,24 @@ theorem lemma_five :
       (fun k : ℕ => (slitR p : ℂ) * k * q z ^ k) (finitePart (extremal p z))) :=
   slit_proved
 
-theorem lemma_six (H1 : Robertson) :
+theorem lemma_six :
   ∀ F : ℂ → ℂ, IsS F → ∀ E : ℂ → ℂ, IsWeight E →
     ∀ k : ℕ, 1 ≤ k → ‖coeff k (fun z => F z * E z)‖ ≤ (k : ℝ) :=
-  product_of_robertson H1
+  product_of_robertson robertson
 
-theorem proposition_seven (H1 : Robertson) :
+theorem proposition_seven :
   ∀ (p : ℝ), 0 < p → p < 1 → ∀ q : ℂ → ℂ, IsSlitMap p q →
     ∀ f : ℂ → Sphere, IsM p f → ∀ E : ℂ → ℂ, IsWeight E →
     ∀ n : ℕ, 1 ≤ n →
       ‖coeff n (fun z => E z * finitePart (f z))‖ ≤
         A p n - slitR p * (coeff n q).re * (1 - ‖E 0‖) :=
-  deficit_of_product (product_of_robertson H1)
+  deficit_of_product (product_of_robertson robertson)
 
-theorem base_coefficient_bound (H1 : Robertson) {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
+theorem base_coefficient_bound {p : ℝ} (hp : 0 < p) (hp1 : p < 1)
     {f : ℂ → Sphere} (hf : IsM p f) {n : ℕ} (hn : 1 ≤ n) :
     ‖coeff n (finitePart ∘ f)‖ ≤ A p n := by
   have hid : IsSchwarz id := ⟨fun _ _ => analyticAt_id, mapsTo_id _, rfl⟩
-  simpa [Function.comp_def] using theorem_one_bound H1 p hp hp1 f hf id hid (fun _ => 1)
+  simpa [Function.comp_def] using theorem_one_bound p hp hp1 f hf id hid (fun _ => 1)
     ⟨fun _ _ => analyticAt_const, by simp⟩ n hn
 
 end Goodman

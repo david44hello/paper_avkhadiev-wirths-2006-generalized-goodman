@@ -17,9 +17,11 @@ def disk : Set ℂ := Metric.ball 0 1
 
 def coeff (n : ℕ) (g : ℂ → ℂ) : ℂ := iteratedDeriv n g 0 / n.factorial
 
+/-- A weight: holomorphic in the disk with `|e| ≤ 1`. -/
 def IsWeight (e : ℂ → ℂ) : Prop :=
   AnalyticOnNhd ℂ e disk ∧ ∀ z ∈ disk, ‖e z‖ ≤ 1
 
+/-- A Schwarz function: holomorphic in the disk, with values in the disk and `h 0 = 0`. -/
 def IsSchwarz (h : ℂ → ℂ) : Prop :=
   AnalyticOnNhd ℂ h disk ∧ MapsTo h disk disk ∧ h 0 = 0
 
@@ -73,22 +75,22 @@ def IsSlitMap (p : ℝ) (q : ℂ → ℂ) : Prop :=
   Bihol (slitDisk p) disk q ∧ q 0 = 0 ∧
     ∀ z ∈ slitDisk p, z * (1 + q z)^2 = (slitR p : ℂ) * q z * (1 + z)^2
 
-/-- Robertson's bound for odd normalized univalent functions. De Branges, Acta Math. 154
-(1985), pp. 137–138 (refereed), proves the remaining cases of Milin's conjecture after
-Grinšpan's first three. The Lebedev–Milin inequality implies Robertson's inequality. -/
+/-- Robertson's bound for odd normalized univalent functions, a consequence of Milin's inequality
+(de Branges, Acta Math. 154 (1985), pp. 137–138). It is proved in `Goodman/Planar/Inputs.lean`. -/
 def Robertson : Prop :=
   ∀ φ : ℂ → ℂ, IsS φ → (∀ z ∈ disk, φ (-z) = -φ z) →
     ∀ k : ℕ, 1 ≤ k → (∑ j ∈ Finset.range k, ‖coeff (2*j+1) φ‖^2) ≤ (k : ℝ)
 
 /-- The equality case at the second coefficient: Bieberbach, Berlin Academy proceedings
-(1916), p. 945 (individual refereeing undocumented, treated as UNREFEREED). Also stated in
-Beliaev, Conformal Maps and Geometry (2019), Theorem 3.3, pp. 86–87, a published textbook. -/
+(1916), p. 945, and Beliaev, Conformal Maps and Geometry (2019), Theorem 3.3, pp. 86–87. It is
+proved in `Goodman/Planar/Inputs.lean`. -/
 def BieberbachSecondRigidity : Prop :=
   ∀ F : ℂ → ℂ, IsS F → ‖coeff 2 F‖ = 2 →
     ∃ η : ℂ, ‖η‖ = 1 ∧ EqOn F (fun z => z / (1 - η*z)^2) disk
 
 /-- Marx, Math. Ann. 107 (1933), p. 62(d), and Strohhäcker, Math. Z. 37 (1933),
-Satz II, p. 363 (refereed), for convex normalized univalent functions. -/
+Satz II, p. 363, for convex normalized univalent functions. It is proved in
+`Goodman/Planar/Inputs.lean`. -/
 def MarxStrohhacker : Prop :=
   ∀ s : ℂ → ℂ, IsS s → Convex ℝ (s '' disk) →
     ∀ z ∈ disk, z ≠ 0 → 1 / 2 < (s z / z).re

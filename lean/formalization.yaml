@@ -1,110 +1,238 @@
 version: v0.4
 project:
-  name: The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
-  description: 'Proves the Avkhadiev–Wirths (2006) generalized Goodman conjecture for every coefficient
-    order n >= 1 and pole position p in (0, 1), including a bounded holomorphic weight and complete equality
-    cases for weight 1, together with both 2008 derivative conjectures of Avkhadiev and Wirths for meromorphic
-    maps from the unit disk or a convex plane domain into a simply connected spherical domain. The registry
-    compares the eight page-one statements (Theorem 1 and Theorem 3, including equality and sharpness),
-    and the repository formalizes all eight numbered results of Sections 1–5 (Theorems 1–3, Lemmas 4–6,
-    Proposition 7, Lemma 8) from Lean''s three standard axioms and four explicitly parameterized published
-    theorems where used: Robertson''s inequality for odd univalent functions (proved by de Branges, 1985),
-    Bieberbach''s second-coefficient equality case (1916), the Marx–Strohhäcker bound for convex maps
-    (1933), and the planar Riemann mapping theorem (Rudin, Theorem 14.8).'
-  authors:
-  - Dave Goel
+  name: >-
+    The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
+  description: >-
+    Eleven compared theorems: Conjecture 1 and all parts of Theorems 1, 2 and 3 of the paper, and that the
+    conformal radius and the parameter p are well defined. None of them has a hypothesis from the literature.
+    M(p), 0 < p < 1, is the class of meromorphic one-to-one functions f in the unit disk with a simple pole at
+    p, f(0) = 0 and f'(0) = 1. A_n(p) = (1 - p^(2n))/((1 - p^2) p^(n-1)), A_n(1) = n, f_p(z) = z/((1 - pz)(1 -
+    z/p)), a Schwarz function is a holomorphic h with |h| < 1 in the disk and h(0) = 0, and [z^n] is the
+    Taylor coefficient at 0. (Conjecture 1, Avkhadiev and Wirths 2006) |[z^n] f(h(z))| <= A_n(p) for every f
+    in M(p), every Schwarz function h and every n >= 1. (Theorem 1) The same bound holds for e(z) f(h(z)) with
+    e holomorphic and |e| <= 1. For e = 1 and n >= 2 equality holds if and only if f = f_p and h is a
+    rotation, for e = 1 and n = 1 if and only if h is a rotation. (Targets) U is a simply connected domain of
+    the sphere with at least two points outside, w is a finite point of U, R(w) is the conformal radius, and p
+    is the hyperbolic tangent of the hyperbolic distance (curvature -4) from w to infinity, or 1 if infinity
+    is not in U. (Well defined) R(w) and p do not depend on the choice of the conformal map of the disk onto U
+    that takes 0 to w, R(w) > 0, and 0 < p < 1 if infinity is in U. (Theorem 2) If infinity is in U and G is a
+    holomorphic map of the disk into U with G(0) = w, then |G^(n)(0)|/n! <= R(w) A_n(p) for n >= 1. For n >= 2
+    equality holds if and only if G is one-to-one onto U and the complement of U is a segment on a line
+    through w. (Theorem 3, two conjectures of Avkhadiev and Wirths 2008) Let G be a holomorphic map into U
+    from the disk (a), or from a convex plane domain other than the whole plane (b), let G(x) = w be finite,
+    and let R_s be the conformal radius of the source at x. For n >= 2, R_s^n |G^(n)(x)|/(n! R(w)) is at most
+    D_n(p,|x|) in (a) and at most D_n(p,1) in (b), where D_n(p,r) is the sum of binom(n-1,k-1) r^(n-k) A_k(p)
+    over k = 1..n. Both bounds are sharp: for every p in (0,1], and in (a) for every x, one map attains
+    equality for all n >= 2. (Where the depth comes from) The proof of Theorem 1 uses Robertson's inequality
+    for odd univalent functions, a theorem of de Branges (1985). It is proved here through Milin's inequality.
+    The estimate for one small step of a growing family of domains, with de Branges' weights and the
+    inequality of Askey and Gasper, and the Lebedev-Milin inequality are from the public library PaperLib
+    (https://github.com/google-deepmind/formal-papers). The steps are joined by a compactness argument, which
+    needs no Loewner chain. (Also proved in the library, not compared) Lemmas 4, 5, 6 and 8 and Proposition 7
+    of the paper, the theorem of de Branges |a_n| <= n, the area theorem, the equality case of Bieberbach's
+    inequality for the second coefficient, the theorem of Marx and Strohhäcker and the planar Riemann mapping
+    theorem.
+  authors: [Dave Goel]
   license: Apache-2.0
-  responsible_maintainers:
-  - Dave Goel
+  responsible_maintainers: [Dave Goel]
 classification:
-  arxiv:
-  - math.CV
-  msc2020:
-  - 30C50
-  - 30C45
-  - 30C80
+  arxiv: [math.CV]
+  msc2020: [30C50, 30C45, 30C80]
 sources:
-- title: The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
-  authors:
-  - Dave Goel
+- title: "The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true"
+  authors: [Dave Goel]
   id: 10.5281/zenodo.24570830
   type: paper
   location: https://doi.org/10.5281/zenodo.24570830
   relationship: formalizes
-- title: The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true, and other miscellanea
-  authors:
-  - Dave Goel
+  note: >-
+    Preprint, first version November 26, 2026. The formalization covers Conjecture 1 and all numbered theorems, lemmas
+    and propositions, with the numbers of version 4.
+- title: "The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true, and other miscellanea"
+  authors: [Dave Goel]
   id: 10.5281/zenodo.24570827
   type: paper
   location: https://doi.org/10.5281/zenodo.24570827
   relationship: background
+  note: >-
+    The expanded version of the paper. Its further results are not formalized here.
+- title: "Punishing factors for finitely connected domains"
+  authors: [F. G. Avkhadiev, K.-J. Wirths]
+  id: 10.1007/s00605-005-0334-z
+  type: article
+  location: https://doi.org/10.1007/s00605-005-0334-z
+  relationship: background
+  note: >-
+    Monatshefte für Mathematik 147 (2006), 103-115. The generalized Goodman conjecture, in the geometric form of
+    Theorem 2.
+- title: "Estimates of the derivatives of meromorphic maps from convex domains into concave domains"
+  authors: [F. G. Avkhadiev, K.-J. Wirths]
+  id: 10.1007/BF03321674
+  type: article
+  location: https://doi.org/10.1007/BF03321674
+  relationship: background
+  note: >-
+    Computational Methods and Function Theory 8 (2008), 107-119. The two conjectures that Theorem 3 proves.
+- title: "A proof of the Bieberbach conjecture"
+  authors: [Louis de Branges]
+  id: 10.1007/BF02392821
+  type: article
+  location: https://doi.org/10.1007/BF02392821
+  relationship: background
+  note: >-
+    Acta Mathematica 154 (1985), 137-152. Milin's inequality, and with it Robertson's inequality for odd univalent
+    functions. Both are proved here.
+- title: "Untersuchungen über schlichte Abbildungen"
+  authors: [A. Marx]
+  id: 10.1007/BF01448878
+  type: article
+  location: https://doi.org/10.1007/BF01448878
+  relationship: background
+  note: >-
+    Mathematische Annalen 107 (1933), 40-67. The inequality for convex maps that Theorem 3(b) uses. It is proved here.
+- title: "Beiträge zur Theorie der schlichten Funktionen"
+  authors: [E. Strohhäcker]
+  id: 10.1007/BF01474580
+  type: article
+  location: https://doi.org/10.1007/BF01474580
+  relationship: background
+  note: >-
+    Mathematische Zeitschrift 37 (1933), 356-380. The same inequality.
+related_formalizations:
+- id: https://github.com/google-deepmind/formal-papers/tree/bad099820035dac0f20e8ee86ef297a3174c1c3e
+  relationship: builds-on
+  note: >-
+    PaperLib by The Formal Papers Authors, Apache License 2.0. It has a proof of the theorem of de Branges. Its estimate
+    for one step of a growing family of domains and its Lebedev-Milin inequality are used here. The 16 files in
+    Goodman/External/PaperLib are shortened copies, adapted to Lean 4.35.0.
+- id: https://github.com/TauCetiProject/TauCeti/tree/8da081f38942c3b2b4930ac863f772106d6ef9d8
+  relationship: builds-on
+  note: >-
+    Tau Ceti by the Tau Ceti contributors, Apache License 2.0. PaperLib builds on it. The 13 files in
+    Goodman/External/TauCeti are shortened copies, adapted to Lean 4.35.0.
+- id: https://github.com/openai/math
+  relationship: builds-on
+  note: >-
+    A public library, Apache License 2.0, commit 25d68c071b4859f800ddbe07a3d51f37830104d2. Three files in
+    Goodman/PlaneDegree are from it (winding numbers and areas of images). The proof of the area theorem uses them.
+- id: https://github.com/david44hello/paper_dual-mean-value-conjecture
+  relationship: builds-on
+  note: >-
+    Lean files of another paper by Dave Goel. Goodman/Planar/RiemannMapping.lean and NoHoles.lean are from it.
+prover:
+  name: Lean
+  version: v4.35.0
+dependencies:
+- name: mathlib
+  version: v4.35.0
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    The Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
+  abstract: >-
+    Let f be meromorphic and one-to-one in the unit disk, with a simple pole at a point p in (0,1), f(0) = 0
+    and f'(0) = 1. Its Taylor coefficients at the origin satisfy the sharp bound |a_n| <= A_n(p) = (1 -
+    p^(2n))/((1 - p^2) p^(n-1)). Let h be a holomorphic self-map of the disk with h(0) = 0. In 2006 Avkhadiev
+    and Wirths conjectured that the Taylor coefficients of the composition of f with h satisfy the same bound,
+    the generalized Goodman conjecture. The paper proves it for every n and every p, also with an additional
+    holomorphic factor of modulus at most 1, and finds all cases of equality without this factor. As a
+    consequence it proves two conjectures of Avkhadiev and Wirths from 2008 on the derivatives of meromorphic
+    maps from the disk, or from a convex domain, into a simply connected domain of the sphere. This entry
+    proves the three theorems of the paper without any hypothesis from the literature. The proof rests on
+    Robertson's inequality for odd univalent functions, which de Branges proved in 1985. This inequality, the
+    equality case of Bieberbach's inequality for the second coefficient, the theorem of Marx and Strohhäcker
+    and the planar Riemann mapping theorem are proved in Lean, too.
 status:
-  scope: The eight registry statements cover the unweighted and weighted coefficient bounds, both equality
-    cases for weight one, both derivative inequalities and both simultaneous sharpness examples. The full
-    repository covers the numbered results of Sections 1–5. The thirteen additional numbered results in
-    Sections 6–9 of the expanded paper are outside this formalization.
+  scope: >-
+    Conjecture 1 and all parts of Theorems 1, 2 and 3 of the paper are compared, and that the conformal radius
+    and the parameter p are well defined. The library also proves the other numbered results, Lemmas 4, 5, 6
+    and 8 and Proposition 7, and the two closed forms in displays (1) and (3). No compared theorem has a
+    hypothesis from the literature. The theorems of others that the proof uses are proved in the library:
+    Robertson's inequality with Milin's inequality, the equality case of Bieberbach's inequality for the
+    second coefficient, the theorem of Marx and Strohhäcker and the planar Riemann mapping theorem. Not
+    formalized are the earlier results on the conjecture that the introduction reports, with Figure 1, and the
+    further results of the expanded version of the paper that Section 6 mentions. CLAIM_MAP.tsv and
+    WHAT_TO_READ.md give the details.
   sorry_count: 0
   sorry_in_definitions: 0
-  axioms:
-  - propext
-  - Quot.sound
-  - Classical.choice
+  axioms: [propext, Classical.choice, Quot.sound]
 automation:
   methods:
   - method: agent
-    tool_setup: AI agents wrote and checked the Lean proofs under the author’s direction.
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
 fidelity:
-  divergences: Taylor coefficients are taken from the finite germ at zero, allowing poles elsewhere in
-    the disk. The disk and half-plane examples exhibit a single map attaining equality simultaneously
-    in every derivative order at least two, also at the planar endpoint of the target parameter.
+  divergences: >-
+    Maps into the sphere are functions with values in the one-point compactification of the complex plane, and
+    holomorphy is stated in the two standard charts. Taylor coefficients are derivatives at 0 divided by n!,
+    so poles elsewhere in the disk do not matter. The conformal radius and the hyperbolic distance are defined
+    through a conformal map of the disk that takes 0 to the given point, and the distance is artanh of the
+    modulus of the preimage. The paper uses the same normalization, curvature -4. A_n(p) is defined by the sum
+    in display (1) and D_n(p,r) by the sum in display (3), so both make sense for p = 1. The sharpness in
+    Theorem 3 is stronger than the printed one: one map attains equality for all n >= 2. Robertson's
+    inequality, the equality case of Bieberbach's inequality, the theorem of Marx and Strohhäcker and the
+    planar Riemann mapping theorem, which the paper uses as known, are proved in the library.
 review:
   status: agent-reviewed
-  reviewers:
-  - OpenAI Codex
-  notes: Verified in Lean 4 from Lean's three standard axioms and four explicitly stated published hypotheses;
-    statements checked against independent declarations with lake comparator. An independent OpenAI Codex
-    check matched the numbered statements and their hypotheses to the focused paper. The paper release
-    passed a clean build, kernel replay and standard and paranoid comparison of its 214 declarations.
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
 alignment:
   namespace: Goodman
   statements:
-  - source: Conjecture 1, deduced from Theorem 1
+  - source: "Conjecture 1 (Avkhadiev and Wirths 2006): |[z^n] f(h(z))| <= A_n(p) for every f in M(p), every Schwarz function h and every n >= 1. Proved."
     lean: Goodman.unweighted_goodman
     module: RegistryChallenge
     status: proved
-    note: Robertson.
-  - source: Theorem 1, weighted bound
+  - source: "Theorem 1, bound: |[z^n] e(z) f(h(z))| <= A_n(p) for every f in M(p), every Schwarz function h, every holomorphic e with |e| <= 1 and every n >= 1. Proved."
     lean: Goodman.theorem_one_bound
     module: RegistryChallenge
     status: proved
-    note: Robertson.
-  - source: Theorem 1, higher-degree equality
+  - source: "Theorem 1, equality for f in M(p), a Schwarz function h, e = 1 and n >= 2: if and only if f = f_p and h is a rotation. Proved."
     lean: Goodman.theorem_one_higher_equality
     module: RegistryChallenge
     status: proved
-    note: Robertson and Bieberbach second-coefficient rigidity.
-  - source: Theorem 1, first-degree equality
+  - source: "Theorem 1, equality for f in M(p), a Schwarz function h, e = 1 and n = 1: if and only if h is a rotation. Proved."
     lean: Goodman.theorem_one_first_equality
     module: RegistryChallenge
     status: proved
-    note: No published hypothesis.
-  - source: Theorem 3, disk bound
+  - source: "Section 1, definitions before Theorems 2 and 3: the conformal radius and the parameter p of a target at a finite point do not depend on the choice of the conformal map of the disk onto the target that takes 0 to this point, the radius is positive, and 0 < p < 1 if the target contains infinity. Proved."
+    lean: Goodman.radius_poleParam_wellDefined
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, bound, for a target that contains infinity and a holomorphic map G of the disk into it with G(0) = w_0 finite: 0 < p < 1 and |G^(n)(0)|/n! <= R(w_0) A_n(p) for every n >= 1. Proved."
+    lean: Goodman.theorem_two_bound
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 2, equality for n >= 2, under the same conditions: if and only if G maps the disk one-to-one onto the target and the complement of the target is a segment on a line through w_0. Proved."
+    lean: Goodman.theorem_two_equality
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 3(a) (Conjecture 1 of Avkhadiev and Wirths 2008): R_s^n |G^(n)(z_0)|/(n! R_t) <= D_n(p, |z_0|) for holomorphic maps of the disk into a target with G(z_0) finite and n >= 2. Proved."
     lean: Goodman.theorem_three_disk
     module: RegistryChallenge
     status: proved
-    note: Robertson and planar Riemann mapping.
-  - source: Theorem 3, convex-source bound
+  - source: "Theorem 3(b) (Conjecture 2 of Avkhadiev and Wirths 2008): R_s^n |G^(n)(z_0)|/(n! R_t) <= D_n(p, 1) for holomorphic maps of a convex domain other than the plane into a target with G(z_0) finite and n >= 2. Proved."
     lean: Goodman.theorem_three_convex
     module: RegistryChallenge
     status: proved
-    note: Robertson, Marx–Strohhäcker and planar Riemann mapping.
-  - source: Theorem 3, disk sharpness
+  - source: "Theorem 3(a), sharpness: for every p in (0,1] and every point of the disk one map attains the bound for all n >= 2. Proved."
     lean: Goodman.theorem_three_disk_extremal
     module: RegistryChallenge
     status: proved
-    note: No published hypothesis.
-  - source: Theorem 3, convex-source sharpness
+  - source: "Theorem 3(b), sharpness: for every p in (0,1] one map of a half-plane attains the bound for all n >= 2. Proved."
     lean: Goodman.theorem_three_convex_extremal
     module: RegistryChallenge
     status: proved
-    note: No published hypothesis.

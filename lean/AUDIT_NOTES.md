@@ -1,20 +1,43 @@
-# Assumptions and coefficient conventions
+# Notes on scope
 
-The maps cite the focused v2.70 TeX (MD5 `17b73538f52c9716aa679f0e624af6ed`) and PDF (MD5 `aa74ce744a4e266a883a894785f1ab8d`). The [claim map](CLAIM_MAP.tsv) links mathematical claims to Lean declarations. The [passage inventory](PROOF_STEPS.tsv) also covers definitions, historical attributions and bibliographical material.
+## Assumptions
 
-The expanded PDF has MD5 `09920c1570f6d864d415a70b2a37ed1f`. Its Lean claim covers the eight numbered results of Sections 1–5. The five Discussion citations locate additional results in the expanded companion, an unrefereed manuscript. The companion is reference [13] in the focused paper and [16] in the expanded paper. The added historical citations in the introduction and Figure 1 supply no new Lean premises. The three open questions are recorded separately in the focused passage inventory.
+No file declares an axiom, and no compared theorem has a hypothesis from the literature.
 
-The comparator checks 214 declarations. The current printed claim rows refer to 210. Four auxiliary results on strict open-disk factors and limiting dilations remain in the reader and comparator: `Goodman.schwarz_of_disk_factor`, `Goodman.strict_of_disk_factor`, `Goodman.dilation_modulus`, and `Goodman.dilation_sharp_limit`.
+**Is a step of the paper hidden in a hypothesis?** No. The conditions of the theorems are those of the paper: the class of f, the Schwarz function h, the bounded factor e, the target domain, the source domain and the range of n.
 
-## Classical results
+**Theorems of others that are proved here:**
 
-The following names denote propositions in Lean. A theorem using a proposition takes it as an explicit argument.
+| Theorem | Source in the paper | Lean |
+| --- | --- | --- |
+| Robertson's inequality for odd univalent functions | de Branges, Acta Math. 154 (1985), 137–152 | `robertson` |
+| for functions in $\mathcal S$: $\lvert a_2\rvert=2$ only for the rotations of the Koebe function | Bieberbach 1916 | `bieberbachSecondRigidity` |
+| $\mathrm{Re}(s(z)/z)>\frac12$ for normalized convex maps and $0<\lvert z\rvert<1$ | Marx 1933, Strohhäcker 1933 | `marxStrohhacker` |
+| the planar Riemann mapping theorem, for simply connected domains other than $\mathbb C$ | used as known | `planarRiemannMapping` |
 
-| Name | Statement and source |
-|---|---|
-| Robertson | For an odd normalized univalent function, the sum of the squared moduli of the coefficients of degrees 1, 3, …, 2k−1 is at most k. De Branges proved the remaining Milin inequalities after Grinšpan’s first three cases. The Lebedev–Milin inequality then gives Robertson’s bound. Refereed journal article. [De Branges (1985), pp. 137–138](https://doi.org/10.1007/BF02392821) |
-| BieberbachSecondRigidity | Equality in the second coefficient bound for a normalized univalent function forces a rotation of the Koebe function. Bieberbach’s 1916 Berlin Academy proceedings, p. 945, have undocumented refereeing status (treated as UNREFEREED here). The same result appears in a published textbook. [Original proceedings](https://archive.org/download/sitzungsberichte1916deut/sitzungsberichte1916deut.pdf#page=195) · Beliaev (2019), Theorem 3.3, pp. 86–87, DOI `10.1142/9781786346148_0003`. [Crossref chapter record](https://api.crossref.org/works/10.1142/9781786346148_0003) |
-| MarxStrohhacker | For a normalized univalent map s of the disk with convex image, the real part of s(z)/z exceeds one half for nonzero z. Refereed journal articles. [Marx (1933), p. 62(d)](https://gdz.sub.uni-goettingen.de/download/pdf/PPN235181684_0107/LOG_0006.pdf#page=24) · [Strohhäcker (1933), Satz II, p. 363](https://gdz.sub.uni-goettingen.de/download/pdf/PPN266833020_0037/LOG_0039.pdf#page=9) |
-| PlanarRiemannMapping | A nonempty, proper, simply connected open subset of the complex plane is biholomorphic to the unit disk. Rudin’s definition in §10.38 uses contraction of loops. The conformal inverse gives the disk-to-domain direction used here. Published textbook, treated as UNREFEREED for this audit. W. Rudin, *Real and Complex Analysis*, 3rd ed., McGraw-Hill, 1987, §10.38 and Theorem 14.8, p. 283. |
+**The first version of this registry entry** had these four theorems as hypotheses. Now they are proved, and the hypotheses are gone. Theorem 2 and `radius_poleParam_wellDefined` are new in the registry entry.
 
-Copyright (C) Dave Goel 2026--now. Licensed under the Apache License 2.0; see LICENSE.
+**Implications that stay.** `base_reduction_from_schlicht` derives the bound (1) from $\lvert a_n\rvert\le n$. This is Jenkins' argument, and the paper describes it as an implication. The bound (1) itself is `base_coefficient_bound`, without a hypothesis. A few lemmas, for example `product_of_robertson`, take one of the four theorems above as a hypothesis. They are steps, and the final theorems apply them to the proofs of these theorems.
+
+## Files from other libraries
+
+`EXTERNAL_FILES.tsv` lists the 29 files in `Goodman/External/` and the three files in `Goodman/PlaneDegree/`: the source, the commit, how many declarations of the source file are kept, and the names of the 12 changed proofs. No statement was changed. Lean checks these files like all others. The definitions in `RegistryChallenge.lean` do not use them.
+
+## Conventions
+
+- **Values at infinity.** `finitePart` sends ∞ to 0. The theorems use it only near points where the map is finite: `coeff` looks at a neighborhood of 0, where $f(h(z))$ is finite, and `derivativeRatio` at a neighborhood of x, where $G(x)=w$ is finite.
+- **Functions on the disk.** A function on the disk is a function on $\mathbb C$ of which only the values on the open unit disk matter. The same holds for the source domains.
+- **Order of the pole.** `SimplePoleAt` asks for a simple zero of the reciprocal. For a one-to-one function this is automatic. The definition states it, as the paper does.
+- **The hyperbolic distance** is defined as $\operatorname{artanh}|\varphi^{-1}(v)|$ for a point v of the domain and a conformal map φ of the disk onto it with $\varphi(0)=w$. This is the distance for curvature −4, as in the paper.
+- **Two forms of $A_n$ and $D_n$.** The definitions use the sums in (1) and (3). The closed forms are `A_closed` and `D_closed`.
+
+## Default values
+
+Lean gives a value to every expression, for example 0 to $x/0$. The statements avoid these cases:
+
+- **Division.** $p$ is not 0 in any theorem, and for the targets this is part of `radius_poleParam_wellDefined`. `extremal` has the value ∞ where its denominator is 0.
+- **The conformal radius.** `radius` would be 0 without a conformal map. `radius_poleParam_wellDefined` says that a map exists at each finite point of the domain, and that the radius is positive. In `derivativeRatio` the denominator $n!\,R_t$ is therefore not 0.
+- **artanh.** The modulus of the preimage is less than 1.
+- **Derivatives.** `iteratedDeriv` is used where the function is holomorphic.
+
+Copyright (C) Dave Goel 2026–now. Licensed under the Apache License 2.0; see `../LICENSE`.

@@ -3,4 +3,4 @@ module
 
 public import Goodman
 
-/-! The imported development proves the eight statements listed in comparator.json. -/
+/-! The imported development proves the statements listed in comparator.json. -/

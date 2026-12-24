@@ -9,8 +9,8 @@ namespace Goodman
 
 /-- The planar Riemann mapping theorem. Rudin, Real and Complex Analysis, third edition,
 §10.38 and Theorem 14.8 (p. 283), uses the loop definition of simple connectivity. Taking
-the conformal inverse gives the disk-to-domain formulation. Published textbook, classified
-UNREFEREED for the source audit. -/
+the conformal inverse gives the disk-to-domain formulation. It is proved in
+`Goodman/Planar/Inputs.lean`. -/
 def PlanarRiemannMapping : Prop :=
   ∀ U : Set ℂ, IsOpen U → IsSimplyConnected U → U ≠ Set.univ →
     ∃ φ : ℂ → ℂ, Bihol disk U φ
