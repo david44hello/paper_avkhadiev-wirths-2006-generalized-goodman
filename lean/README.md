@@ -1,3 +1,18 @@
+<!-- LIVE-LINKS-START -->
+**Checked by three separate proof checkers: Lean 4, nanoda and con-ron. Statements compared with Comparator. Registered on Palomar: [PALOMAR-2026-11-29-000143](https://palomar-registry.org/entry?id=PALOMAR-2026-11-29-000143&version=2).**
+
+All main theorems of the paper are proved using only Lean's three standard axioms, with no cited results assumed.
+
+| Check | What it tells the reader | Result |
+|---|---|---|
+| Lean 4 | every step of the proofs is correct | passed |
+| nanoda and con-ron | two other proof checkers, written independently, agree with Lean | passed |
+| Comparator | the theorems that are proved are exactly the ones we state | passed |
+| Palomar | a public registry of Lean proofs, which ran these checks again | registered December 24, 2026 |
+
+Blog & proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_avkhadiev-wirths-2006-generalized-goodman/
+<!-- LIVE-LINKS-END -->
+
 # Lean 4 formalization: the Avkhadiev–Wirths (2006) generalized Goodman conjecture is true
 
 This folder proves Conjecture 1 and Theorems 1, 2 and 3 of the paper, and the other numbered results: Lemmas 4, 5, 6 and 8 and Proposition 7.
